@@ -14,10 +14,12 @@
   $${100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 2}= 2^{100} -1$$
 
 
+### Frequent Pattern Analysis Terminology ### 
+
 - **itemset**: Set of item that are in the same transaction (e.g. brought together)
 
 - **Support** of a itemset: Probability of the itemset appears in all transaction
 
 - **Support Count** of a itemset: No. of transaction that the itemset appears in all the  transaction
 
-- **Closed pattern/itemset** $X$: An itemset/pattern $X$ is a closed patern/itemset if there is no super-pattern/set $Y \supset X$ with the same support
+- **Closed pattern/itemset** $X$: An itemset/pattern $X$ is a closed pattern/itemset if there is no super-pattern/set $Y \supset X$ with the same support
