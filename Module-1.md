@@ -20,4 +20,4 @@
 
 - **Support Count** of a itemset: No. of transaction that the itemset appears in all the  transaction
 
-- **Closed pattern** $X$: no super-pattern $Y \supset X$ with the same support
+- **Closed pattern/itemset** $X$: An itemset/pattern $X$ is a closed patern/itemset if there is no super-pattern/set $Y \supset X$ with the same support
