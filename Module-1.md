@@ -22,4 +22,4 @@
 
 - **Support Count** of a itemset: No. of transaction that the itemset appears in all the  transaction
 
-- **Closed pattern/itemset** $X$: An itemset/pattern $X$ is a closed pattern/itemset if there is no super-pattern/set $Y \supset X$ with the same support
+- **Closed pattern/itemset** $X$: An itemset/pattern $X$ is a closed pattern/itemset if there is no super-pattern/set $Y \supset X$ with the same support.  In other words, we cannot add item to a closed itemset without reduce its support.
