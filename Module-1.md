@@ -9,6 +9,15 @@
 
 ## Frequent Pattern Mining ##
 
-- Brute force approach (e.g. 100 items)
+- Brute force approach (e.g. 100 items pattern is huge data volume to mine)
  
-$ {100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 2}= 2^100 -1$
+  $${100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 2}= 2^{100} -1$$
+
+
+- **itemset**: Set of item that are in the same transaction (e.g. brought together)
+
+- **Support** of a itemset: Probability of the itemset appears in all transaction
+
+- **Support Count** of a itemset: No. of transaction that the itemset appears in all the  transaction
+
+- **Closed pattern** $X$: no super-pattern $Y \supset X$ with the same support
