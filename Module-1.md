@@ -36,8 +36,10 @@
 
   2. Level 2 (L2): Generate candidate 2-itemsets only from the frequent items in L1. This is the first major pruning step. If {Diapers} was not in L1, you will never even consider creating a candidate like {Milk, Diapers}. Then, scan the database to find which of these candidates are actually frequent.
   
-     Note: if there is n1 1-itemsets, the number of 2-itemsets candndiate is ${n1 \choose 2}$
+     Note: if there is n1 no. of frequent 1-itemsets, the number of 2-itemsets candidate is ${n1 \choose 2}$
 
   3. Level 3 (L3): Generate candidate 3-itemsets only from the frequent 2-itemsets in L2. Scan the database again to find the frequent ones.
+
+     Note: if there is n2 no. of frequent 2-itemsets, the number of 3-itemsets candidate is ${n2 \choose 3}$   
 
   4. ...and so on, until no more frequent itemsets can be found.
