@@ -29,7 +29,7 @@
 
 - Apriori Algorithm
 
-  Since the superset of an infrequent pattern cannot be frequent, the Apriori Algorithm make use of this fact to greatly reduce (prune) the no. of patterns to mine.
+  Since the superset of an infrequent pattern cannot be frequent (due to support is always the same or decreasing if we add item to an itemsest), the Apriori Algorithm make use of this fact to greatly reduce (prune) the no. of patterns to mine.
 
 
   1. Level 1 (L1): Scan the database once to find all frequent unit-length itemset [1-itemsets] (e.g., {Milk}, {Bread}). Discard all infrequent items.
