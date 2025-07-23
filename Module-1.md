@@ -22,7 +22,7 @@
 
 ## Frequent Pattern Mining ##
 
-- Brute force approach (The no. of possible itemset combination in for 100 items is enormous, it is impossible to mine all possible pattern one by one)
+- Brute force approach (The no. of possible itemset combination for 100 items is enormous, it is impossible to mine all possible pattern one by one)
  
   $${100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 2}= 2^{100} -1$$
 
