@@ -43,3 +43,13 @@
      Note: if there is n2 no. of frequent 2-itemsets, the number of 3-itemsets candidate is ${n2 \choose 3}$   
 
   4. ...and so on, until no more frequent itemsets can be found.
+
+
+  - Apriori Algorithm Improvements
+
+    - Partitioning: Prantition the transaction database into partitions, a frequent itemset must be frequent in at least one partition. Let's say if an itemset {Milk, Bread} appears in 5% of all transactions globally, it's impossible for it to appear in less than 5% of transactions in every single partition. It has to "pull its weight" somewhere.  In addition, partitioning, also open the possibility of parallel processing.
+
+    - Sampling: assumption that a sample, if chosen randomly, will be reasonably representative of the entire dataset.  Run Apriori on the sampe use the results to make an educated guess about the frequent itemsets in the entire database.
+
+
+
