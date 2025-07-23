@@ -32,10 +32,10 @@
   Since the superset of an infrequent pattern cannot be frequent, the Apriori Algorithm make use of this fact to greatly reduce (prune) the no. of patterns to mine.
 
 
-1. Level 1 (L1): Scan the database once to find all frequent 1-itemsets (e.g., {Milk}, {Bread}). Discard all infrequent items.
+  1. Level 1 (L1): Scan the database once to find all frequent unit-length itemset [1-itemsets] (e.g., {Milk}, {Bread}). Discard all infrequent items.
 
-2. Level 2 (L2): Generate candidate 2-itemsets only from the frequent items in L1. This is the first major pruning step. If {Diapers} was not in L1, you will never even consider creating a candidate like {Milk, Diapers}. Then, scan the database to find which of these candidates are actually frequent.
+  2. Level 2 (L2): Generate candidate 2-itemsets only from the frequent items in L1. This is the first major pruning step. If {Diapers} was not in L1, you will never even consider creating a candidate like {Milk, Diapers}. Then, scan the database to find which of these candidates are actually frequent.
 
-3. Level 3 (L3): Generate candidate 3-itemsets only from the frequent 2-itemsets in L2. Scan the database again to find the frequent ones.
+  3. Level 3 (L3): Generate candidate 3-itemsets only from the frequent 2-itemsets in L2. Scan the database again to find the frequent ones.
 
-4. ...and so on, until no more frequent itemsets can be found.
+  4. ...and so on, until no more frequent itemsets can be found.
