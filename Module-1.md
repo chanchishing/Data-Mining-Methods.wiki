@@ -6,14 +6,6 @@
 - Association rules
 - Correlation analysis
 
-
-## Frequent Pattern Mining ##
-
-- Brute force approach (e.g. 100 items pattern is huge data volume to mine)
- 
-  $${100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 2}= 2^{100} -1$$
-
-
 ### Frequent Pattern Analysis Terminology ### 
 
 - **Itemset**: Set of item that are in the same transaction (e.g. brought together)
@@ -28,3 +20,10 @@
 
 - **Max-pattern**: a frequent itemset/pattern that cannot be extended further (by adding item into it) and still considered frequent
 
+## Frequent Pattern Mining ##
+
+- Brute force approach (The no. of possible itemset combination in for 100 items is enormous, it is impossible to mine all possible pattern one by one)
+ 
+  $${100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 2}= 2^{100} -1$$
+
+- Apriori Algorithm
