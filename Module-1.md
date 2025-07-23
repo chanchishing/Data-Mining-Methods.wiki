@@ -39,4 +39,3 @@ Level 2 (L2): Generate candidate 2-itemsets only from the frequent items in L1. 
 Level 3 (L3): Generate candidate 3-itemsets only from the frequent 2-itemsets in L2. Scan the database again to find the frequent ones.
 
 ...and so on, until no more frequent itemsets can be found.
-```
