@@ -26,4 +26,5 @@
  
   $${100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 2}= 2^{100} -1$$
 
+
 - Apriori Algorithm
