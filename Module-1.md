@@ -16,7 +16,7 @@
 
 ### Frequent Pattern Analysis Terminology ### 
 
-- **itemset**: Set of item that are in the same transaction (e.g. brought together)
+- **Itemset**: Set of item that are in the same transaction (e.g. brought together)
 
 - **Support** of a itemset: Probability of the itemset appears in all transaction
 
@@ -26,5 +26,5 @@
 
 - **Closed pattern/itemset** $X$: An itemset/pattern $X$ is a closed pattern/itemset if there is no super-pattern/set $Y \supset X$ with the same support.  Note adding an item to an itemset can never increase its support. The support of a superset is always less than or equal to the support of its subset ($support(Y) \le support(X) \text{ for any } Y  \subset X$).  In other words, we cannot add item to a closed itemset without reduce its support.
 
-- *Max-pattern**: a frequent itemset/pattern that cannot be extended further (by adding item into it) and still considered frequent
+- **Max-pattern**: a frequent itemset/pattern that cannot be extended further (by adding item into it) and still considered frequent
 
