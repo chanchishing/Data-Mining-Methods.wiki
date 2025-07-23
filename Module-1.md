@@ -28,3 +28,6 @@
 
 
 - Apriori Algorithm
+
+  Since the superset of an infrequent pattern cannot be frequent, the Apriori Algorithm make use of this fact to greatly reduce (prune) the no. of patterns to mine.
+
