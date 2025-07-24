@@ -80,7 +80,7 @@
         |T3 |{C} |   
 
         Vertical Format
-        |item| Transaction list|
+        |item| Transaction Id (TID) list|
         |---|------|
         | A | {T1, T2} |
         | B | {T1} | 
