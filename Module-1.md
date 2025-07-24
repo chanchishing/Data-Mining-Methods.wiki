@@ -62,3 +62,5 @@
        - Assuming our hash function is the remainder of item id divided by 3.  
 
        - For all the candidates of the 4-itemset, we divide the first item's id of a candidate by 3 to determine which branch to put the candidate and repeat the process for the 2nd item of the candidate to determine the the 2nd branch level and then repeat the process for all the 4 items of the candidate for the position of 3rd and 4th level of the tree
+
+       - After the hash tree is constructed, for each transaction we generate all the possible combination of 4-itemset from transaction and then for each combination we use the same tree construction hash function to transverse down the tree, if we can't reach a leaf node, it means the combiantion is not a candidate; and if we can reach a leaf node, it means the combination matches a candidate and we increase the support count of that combination.  If the no. of candidate is large, the hash tree act like an index to check if item combinations in a transaction is a candidate or not, instead of going through the whole candidate list to do the checking.  
