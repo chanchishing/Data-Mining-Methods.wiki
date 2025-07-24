@@ -53,7 +53,7 @@
 
     - **Transaction Reduction**: remove transaction that doesn't contain any frequent item discovered, as these transaction won't contain any frequent item with more number of items.
 
-    - **Support Counting using Hash Tree**: After generating the candidate itemsets, create a hash tree with depth equal to the no. of items in the candidate itemset and holding all candidate itemset at the leave nodes of the hash tree  (i.e. the depth of the hash tree is equal to the k if we are counting support for candidates of a k-itemset.  
+    - **Support Counting using Hash Tree**: After generating the candidate itemsets, create a hash tree with depth equal to the no. of items in the candidate itemset and holding all candidate itemset at the leave nodes of the hash tree  (i.e. the depth of the hash tree is equal to k, if we are counting support for candidates of a k-itemset.  
 
        For example: 
 
