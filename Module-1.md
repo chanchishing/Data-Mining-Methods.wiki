@@ -67,10 +67,23 @@
 
        - The hash tree act like an index to check if item combinations in transaction is a candidate or not, instead of going through the whole candidate list to do the checking.  It reduce the time needed for matching candidates when the number of candidate is large. (typically true at the early iterations of the Apriori Algorithm when the k of k-itemset is small.)  
 
-    - **Vertical Data Format**: We typically store transaction in "horizontal format", Transaction ID (TID) as key
+    - **Vertical Data Format**: We typically store transaction in "Horizontal format", Transaction ID (TID) as key.  And in "Vertical format" we store the item as key.  We can easily get the support count of two items if we count the no. of intersecting transaction of the two items.
+
+ 
     
-      |TID| item list|
-      |---|------|
-      |T1 | {A, B, C} | 
-      |T2 | {A, C} | 
-      |T3 |{C} |   
+        Horizontal Format
+        |TID| item list|
+        |---|------|
+        |T1 | {A, B, C} |
+        |T2 | {A, C} | 
+        |T3 |{C} |   
+
+        Vertical Format
+        |item| Transaction list|
+        |---|------|
+        | A | {T1, T2} |
+        | B | {T1} | 
+        | C | {T1, T2, T3} |   
+
+        $support({A, C}) = | A \cap C | = | \\{T1, T2\\} \cap \\{T1, T2, T3\\} | = | \\{T1, T2\\}| = 2$
+
