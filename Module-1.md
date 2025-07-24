@@ -68,7 +68,9 @@
        - The hash tree act like an index to check if item combinations in transaction is a candidate or not, instead of going through the whole candidate list to do the checking.  It reduce the time needed for matching candidates when the number of candidate is large. (typically true at the early iterations of the Apriori Algorithm when the k of k-itemset is small.)  
 
     - **Vertical Data Format**: We typically store transaction in "Horizontal format", Transaction ID (TID) as key, whereas in "Vertical format" we store the item as key.  We can get the support count of two items if we count the no. of intersecting transaction of the two items 
-(intersect of the "vertical format").  The disadvantage of the "Vertical Data Format" is if there is large no. of popular items in the among transactions, the TID-lists of popular items can be enormous.  Storing these long lists for many items can consume a lot of memory. Furthermore, intersecting very long lists is computationally expensive and becomes the bottleneck.
+(intersect of the "vertical format").  
+
+      The disadvantage of the "Vertical Data Format" is if there is large no. of popular items in the among transactions, the TID-lists of popular items can be enormous.  Storing these long lists for many items can consume a lot of memory. Furthermore, intersecting very long lists is computationally expensive and becomes the bottleneck.
 
  
     
