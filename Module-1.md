@@ -88,3 +88,12 @@
 
         $support({A, C}) = | A \cap C | = | \\{T1, T2\\} \cap \\{T1, T2, T3\\} | = | \\{T1, T2\\}| = 2$
 
+        The general algorithm (often called Eclat) using the "vertial format" works as follows:
+
+            Pass 1: Scan the database once to generate the TID-lists for all frequent 1-itemsets (L1).
+
+            Pass k (for k ≥ 2): To generate the frequent k-itemsets (Lk):
+            Take the frequent (k-1)-itemsets.
+            Join them to form candidate k-itemsets.
+            For each candidate, intersect the TID-lists of its components.
+            The resulting TID-list's size is the candidate's support. If it meets min_sup, it's frequent, and you keep its new, combined TID-list for the next pass.
