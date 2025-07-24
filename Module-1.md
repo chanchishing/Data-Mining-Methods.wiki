@@ -61,4 +61,4 @@
 
        - Assuming our hash function is the remainder of item id divided by 3.  
 
-       - For all the candidates of the 4-itemset, we divide the first item's id by 3 to determine which branch to put the candidate and repeat the process for the 2nd item of the candidate for the 2nd branch level and then repeat the process for all the 4 items of the candidate for the position of 3rd and 4th level of the tree
+       - For all the candidates of the 4-itemset, we divide the first item's id of a candidate by 3 to determine which branch to put the candidate and repeat the process for the 2nd item of the candidate to determine the the 2nd branch level and then repeat the process for all the 4 items of the candidate for the position of 3rd and 4th level of the tree
