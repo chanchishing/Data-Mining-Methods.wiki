@@ -114,23 +114,22 @@
     - A header table is maintained alongside the tree. This table contains each frequent item and a pointer to the first occurrence of that item in the tree. Nodes representing the same item are linked together as a singly linked list.
 
     For example, For the below FP-tree, 
-                 The path ```(null) -> (f:4) -> (c:3) -> (a:3)``` means
-
-                 ```(f:4)```: Four transactions began with the frequent item 'f',
-
-                 ```-> (c:3)```: Three of those 4 transaction also contains 'c',
-
-                 ```-> (a:3)```: All 3 of the {f,c} transactions also contain 'a'
 
 ```
-       (null)
-      /      \
-   (f:4)     (c:1)
-    |         |
-   (c:3)     (b:1)
-    |         |
-   (a:3)     (p:1)
+           (null)
+          /      \
+       (f:4)     (c:1)
+        |         |
+       (c:3)     (b:1)
+        |         |
+       (a:3)     (p:1)
 ```
+
+      The path ```(null) -> (f:4) -> (c:3) -> (a:3)``` means
+
+        - (f:4): Four transactions began with the frequent item 'f',
+        - ->(c:3): Three of those 4 transaction also contains 'c',
+        - ->(a:3): All 3 of the {f,c} transactions also contain 'a'
 
 
   - FP-Tree Creation
