@@ -135,7 +135,7 @@
 ```
 
 
-      Assuming min-support is 3, f, c, a, b, p are all frequent 1-itemset (sum of each of their node count is >=3)
+      Assuming min-support is 3, we can read from the tree that f, c, a, b, p are all frequent 1-itemset (sum of each of the item node count is >=3)
 
       The sub-path ```(null) -> (f:4) -> (c:3) -> (a:3)- > ...``` means
 
