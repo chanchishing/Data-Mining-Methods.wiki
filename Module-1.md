@@ -146,8 +146,9 @@
  
     Step 1: First Scan - Find and Sort Frequent Items (identify 1-itemset that meet the minimum support threshold (min_sup) and then sort them.
 
-             Scan the Database: Go through the entire transaction database once.
-             Count Support: Calculate the support count (frequency) for each individual item.
-             Identify Frequent Items: Compare each item's support count against the min_sup. Keep only the items that meet or exceed min_sup.  Let's call this list of frequent items L.
-Sort Frequent Items: Sort L in descending order of support count. If two items have the same support, their order can be arbitrary (e.g., alphabetical). This specific ordering is vital as it ensures that more frequently shared items are closer to the root, maximizing the tree's compression.
+      - Scan the Database: Go through the entire transaction database once, calculate the support count (frequency) for each individual item (1-itemset).
+
+      - Identify Frequent Items: Compare each 1-itemset's support count against the min_sup. Keep only the 1-itemset that meet or exceed min_sup.  Let's call this list of frequent 1-itemset L.
+
+      - Sort L in descending order of support count. If two items have the same support, their order can be arbitrary (e.g., alphabetical).
 
