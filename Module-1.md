@@ -156,3 +156,18 @@
 
       - Sort L in descending order of support count. If two items have the same support, their order can be arbitrary (e.g., alphabetical).
 
+    Step 2: Second Scan - Construct the FP-Tree (build the FP-tree transaction by transaction)
+
+       - Initialize Tree and Header Table:
+
+         Create the root of the tree, typically labeled 'null'.
+
+         Create the Header Table using the sorted frequent items list L from Step 1. Each entry in the table will contain the item and its support count. The "Head of Node-Link" pointers are initially null.
+
+       - Process Each Transaction: For each transaction in the database:
+
+         Filter: Remove all infrequent items from the transaction (i.e., items not present in L).
+
+         Sort: Sort the remaining frequent items in the transaction according to the order of L (descending frequency).
+
+         Insert into Tree: Insert the sorted, filtered transaction into the FP-Tree using the `insert_tree()` described below.
