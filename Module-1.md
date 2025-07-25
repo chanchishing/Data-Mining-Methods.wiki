@@ -169,3 +169,16 @@
          Sort: Sort the remaining frequent items in the transaction according to the order of L (descending frequency).
 
          Insert into Tree: Insert the sorted, filtered transaction into the FP-Tree using the `insert_tree()` described below.
+
+             insert_tree()
+ 
+               Start with the first item in the sorted transaction and the root node of the tree.
+
+           Check if the current node has a child that matches the item.
+If YES (a path exists): Increment the count of that child node by 1 and move to that child node for processing the next item in the transaction.
+If NO (a new path is needed):
+Create a new node for the item. Set its count to 1.
+Link it as a child of the current node.
+Update the Header Table: The item's "Head of Node-Link" should now point to this new node. If the link was already pointing to another node, you must traverse the node-link list and append this new node to the end.
+Move to this new node for processing the next item in the transaction.
+Repeat until all items in the transaction have been added to the tree.
