@@ -22,12 +22,12 @@
 
 ## Frequent Pattern Mining ##
 
-- Brute force approach (The no. of possible itemset combination for 100 items is enormous, it is impossible to mine all possible pattern one by one)
+- **Brute force approach** (The no. of possible itemset combination for 100 items is enormous, it is impossible to mine all possible pattern one by one)
  
   $${100 \choose 1} + {100 \choose 2} + \cdots + {100 \choose 100}= 2^{100} -1$$
 
 
-- Apriori Algorithm
+- **Apriori Algorithm**
 
   Since the superset of an infrequent pattern cannot be frequent (due to support is always the same or decreasing if we add item to an itemsest), the Apriori Algorithm make use of this fact to greatly reduce (prune) the no. of patterns to mine.
 
@@ -90,7 +90,7 @@
 
         $support({A, C}) = | A \cap C | = | \\{T1, T2\\} \cap \\{T1, T2, T3\\} | = | \\{T1, T2\\}| = 2$
 
-        The general algorithm (often called Eclat) using the "vertial format" works as follows:
+        The general algorithm (often called Eclat) using the "vertical format" works as follows:
 
             Pass 1: Scan the database once to generate the TID-lists for all frequent 1-itemsets (L1).
 
@@ -99,3 +99,40 @@
             Join them to form candidate k-itemsets.
             For each candidate, intersect the TID-lists of its components.
             The resulting TID-list's size is the candidate's support. If it meets min_sup, it's frequent, and you keep its new, combined TID-list for the next pass.
+
+
+- **FP-Growth Algorithm**
+
+  The main bottleneck of the Apriori Algorithm is in matching candidates itemsets with transaction, the FP-Growth Algorithm is an alternative of Apriori Algorithm to identify frequent items without the need of generating candidate sets using a tree data structure called the FP-tree (Frequent Pattern Tree).
+
+  - FP-Tree Structure
+    
+    - A FP-tree starts with a null root node
+
+    - Each node in the tree represents an item and has a counter, counting how many transactions share the tree branch pass through that node.
+
+    - A header table is maintained alongside the tree. This table contains each frequent item and a pointer to the first occurrence of that item in the tree. Nodes representing the same item are linked together as a singly linked list.
+
+    For example, For the below FP-tree, 
+                 The path ```(null) -> (f:4) -> (c:3) -> (a:3)``` means
+
+                 ```(f:4)```: Four transactions began with the frequent item 'f',
+
+                 ```-> (c:3)```: Three of those 4 transaction also contains 'c',
+
+                 ```-> (a:3)```: All 3 of the {f,c} transactions also contain 'a'
+
+```
+       (null)
+      /      \
+   (f:4)     (c:1)
+    |         |
+   (c:3)     (b:1)
+    |         |
+   (a:3)     (p:1)
+```
+
+
+  - FP-Tree Creation
+ 
+
