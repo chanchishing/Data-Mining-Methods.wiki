@@ -113,8 +113,6 @@
 
     - A header table is maintained alongside the tree. This table contains each frequent item and a pointer to the first occurrence of that item in the tree. Nodes representing the same item are linked together as a singly linked list.
 
-   
-
 ```
              (null)
                +-----------+
@@ -135,13 +133,13 @@
 ```
 
 
-      Assuming min-support is 3, we can read from the tree that f, c, a, b, p are all frequent 1-itemset (sum of each of the item node count is >=3)
+    Assuming min-support is 3, we can read from the tree that f, c, a, b, p are all frequent 1-itemset (sum of each of the item node count is >=3)
 
-      The sub-path ```(null) -> (f:4) -> (c:3) -> (a:3)- > ...``` means
+    The sub-path (null) -> (f:4) -> (c:3) -> (a:3)- > ... means
 
-        - (f:4): Four transactions began with the frequent item 'f',
-        - ->(c:3): Three of those 4 transaction also contains 'c',
-        - ->(a:3): All 3 of the {f,c} transactions also contain 'a', etc.
+      - (f:4): Four transactions began with the frequent item 'f',
+      - ->(c:3): Three of those 4 transaction also contains 'c',
+      - ->(a:3): All 3 of the {f,c} transactions also contain 'a', etc...
 
 
   - FP-Tree Creation
