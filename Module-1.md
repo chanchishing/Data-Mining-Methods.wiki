@@ -134,8 +134,6 @@
        :       :
        :       :
      (p:2)   (m:1)
-```
-
 
     Assuming min-support is 3, we can read from the tree that f, c, a, b, p are all frequent 1-itemset (sum of each of the item node count is >=3)
 
@@ -144,7 +142,7 @@
       - (f:4): Four transactions began with the frequent item 'f',
       - ->(c:3): Three of those 4 transaction also contains 'c',
       - ->(a:3): All 3 of the {f,c} transactions also contain 'a', etc...
-
+```
 
   - FP-Tree Creation
  
