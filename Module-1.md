@@ -134,13 +134,14 @@
      (p:2)   (m:1)
 ```
 
-      For the above FP-tree, f, c, a, b, p are all identified as frequent items
 
-      The path ```(null) -> (f:4) -> (c:3) -> (a:3)``` means
+      Assuming min-support is 3, f, c, a, b, p are all frequent 1-itemset (sum of each of their node count is >=3)
+
+      The sub-path ```(null) -> (f:4) -> (c:3) -> (a:3)- > ...``` means
 
         - (f:4): Four transactions began with the frequent item 'f',
         - ->(c:3): Three of those 4 transaction also contains 'c',
-        - ->(a:3): All 3 of the {f,c} transactions also contain 'a'
+        - ->(a:3): All 3 of the {f,c} transactions also contain 'a', etc.
 
 
   - FP-Tree Creation
