@@ -109,11 +109,11 @@
     
     - A FP-tree starts with a null root node
 
-    - Each node in the tree represents an item and has a counter, counting how many transactions share the tree branch pass through that node.
+    - Each node in the tree represents an item and has a counter, counting how many transactions share the tree branch pass through that node.  ***important***: the count in a FP-tree is ***not the support count***.
 
     - A header table is maintained alongside the tree. This table contains each frequent item and a pointer to the first occurrence of that item in the tree. Nodes representing the same item are linked together as a singly linked list.
 
-    For example, For the below FP-tree, 
+   
 
 ```
            (null)
@@ -124,6 +124,8 @@
         |         |
        (a:3)     (p:1)
 ```
+
+      For the above FP-tree, f, c, a, b, p are all identified as frequent items
 
       The path ```(null) -> (f:4) -> (c:3) -> (a:3)``` means
 
