@@ -183,3 +183,39 @@
            Move to this new node for processing the next item in the transaction.
 
            Repeat until all items in the transaction have been added to the tree.
+
+  - Identify Frequent Pattern from FP-Tree
+    
+    For example,
+
+```
+             (null)
+               +-----------+
+               :           :
+             (f:4)       (c:1)
+           +---+---+       :
+           :       :       :
+         (c:3)   (b:1)   (b:1)
+           :               :
+           :               :
+         (a:3)           (p:1)
+       +---+---+
+       :       :
+     (m:2)   (b:1)
+       :       :
+       :       :
+     (p:2)   (m:1)
+
+```
+    
+     The first step is to find the **Conditional Pattern Base** of all the items in the FP-Tree.  A conditional pattern base of an item is the set of all prefix paths in the FP-tree that end with the item. We find these paths by following the node links from the header table.
+
+     For item 'p':
+
+     - The header for 'p' points to two nodes in the tree: p:2 and p:1.
+
+     - Path for p:2: Trace the path from this node back to the root: {f:4, c:3, a:3, m:2, p:2}. The prefix path is (f, c, a, m). This path has a count equal to the p:2 node, so its count is 2.
+
+     - Path for p:1: Trace the path from this node back to the root: {c:1, b:1, p:1}. The prefix path is (c, b). This path has a count equal to the p:1 node, so its count is 1.
+
+      - The Conditional Pattern Base for 'p' is: { (f, c, a, m) : 2, (c, b) : 1 }
