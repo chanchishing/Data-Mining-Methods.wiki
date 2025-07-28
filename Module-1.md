@@ -216,8 +216,14 @@
 
    - The header for 'p' points to two nodes in the tree: p:2 and p:1.
 
-   - Path for p:2: Trace the path from this node back to the root: {f:4, c:3, a:3, m:2, p:2}. The prefix path is (f, c, a, m). This path has a count equal to the p:2 node, so its count is 2.
+   - Path for p:2: Trace the path from this node back to the root: {f:4, c:3, a:3, m:2, p:2}. The prefix path is (f, c, a, m). This path has a count of 2, so count for the base is 2.
 
-   - Path for p:1: Trace the path from this node back to the root: {c:1, b:1, p:1}. The prefix path is (c, b). This path has a count equal to the p:1 node, so its count is 1.
+   - Path for p:1: Trace the path from this node back to the root: {c:1, b:1, p:1}. The prefix path is (c, b). This path has a count equal to 1, so the count for the base is is 1.
 
    - The Conditional Pattern Base for 'p' is: { (f, c, a, m) : 2, (c, b) : 1 }
+
+   | item | Conditional Pattern Base |
+   |------|--------------------------|
+   | p    | { (f, c, a, m) : 2, (c, b) : 1 } |
+   | m    | { (f, c, a) : 2, (f,c,a,b) : 1 } |
+   | b    | { (f, c, a) : 1, (f) : 1 , (c):1} |
