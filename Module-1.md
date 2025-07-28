@@ -238,11 +238,25 @@
    | item | Conditional Pattern Base          | frequent item of Conditional Pattern base | pruned Conditional Pattern Base |
    |------|-----------------------------------|-------------------------------------------|---------------------------------|
    | p    | { (f, c, a, m) : 2, (c, b) : 1 }  | (c:3)                                     | {(c):2,(c):1}                   | 
-   | m    | { (f, c, a) : 2, (f,c,a,b) : 1 }  | (f:3), (c:3), (a:3)                       | {(f,c,a):2,(f,c,a):1            | 
+   | m    | { (f, c, a) : 2, (f,c,a,b) : 1 }  | (f:3), (c:3), (a:3)                       | {(f,c,a):2,(f,c,a):1}            | 
    | b    | { (f, c, a) : 1, (f) : 1 , (c):1} |                                           |                                 |
    | a    | { (f, c) : 3}                     | (f:3), (c:3)                              | { (f, c) : 3}                   |   
    | c    | { (f) : 3, ():1}                  | (f:3)                                     | { (f) : 3}                      |
    | f    | { () : 4}                         |                                           |                                 |
 
 
+```
+p FP-conditional         m FP-conditional    b FP-conditional     a FP-conditional    c FP-conditional       f FP-conditional
+  tree                     tree                tree                 tree                tree                   tree
+ 
+(null)                   (null)               (null)             (null)                 (null)                 (null)
+   |                       |                                       |                      |
+ (c:3)                    (f:3)                                  (f:3)                  (f:3)
+                           |                                       |
+                          (c:3)                                  (c:3)
+                           |
+                          (a:3)
+```      
+
+```
 
