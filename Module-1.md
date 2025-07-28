@@ -232,3 +232,5 @@
    | a    | { (f, c) : 3} |
    | c    | { (f) : 3, ():1} |
    | f    | { () : 4} |
+
+   The second step is create the **Conditional FP-tree** for all items in the header table, also starting for the bottom item of the header table (p), 
