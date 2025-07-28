@@ -222,6 +222,8 @@
 
    - The Conditional Pattern Base for 'p' is: { (f, c, a, m) : 2, (c, b) : 1 }
 
+   - The conditional Pattern Base for each item in the header table is as follow:
+
    | item | Conditional Pattern Base |
    |------|--------------------------|
    | p    | { (f, c, a, m) : 2, (c, b) : 1 } |
