@@ -258,5 +258,7 @@ p FP-conditional         m FP-conditional    b FP-conditional     a FP-condition
                           (a:3)
 ```      
 
+Item (f:3), (c:3), (a:3), (b:3), (p:3), (m:3), are identified as frequent item from the FP-tree 
 
+From the p FP-conditional tree, c is the prefix of p, so (c,p:3) is a frequent pattern
 
