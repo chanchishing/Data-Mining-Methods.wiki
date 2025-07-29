@@ -258,7 +258,7 @@ p FP-conditional     m FP-conditional    b FP-conditional     a FP-conditional  
                       (a:3)
 ```      
 
-In our example it happened that all the FP-conditional tree are either empty or single pathed. But what happens if a conditional FP-tree is not a simple base case? What if it has multiple, deep branches? This is where the true recursive power of FP-Growth comes into play.  To illustrate this, let's consider a new hypothetical conditional FP-tree for an item 'z', with min_sup=10.
+In our example it happened that all the FP-conditional tree are either empty or single pathed. But what happens if a conditional FP-tree is not a simple base case? What if it has multiple, deep branches? This is where the true **recursive** power of FP-Growth comes into play.  To illustrate this, let's consider a new hypothetical conditional FP-tree for an item 'z', with min_sup=10.
 
 ```
                (null)
