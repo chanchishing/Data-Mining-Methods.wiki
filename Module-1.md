@@ -258,7 +258,22 @@ p FP-conditional     m FP-conditional    b FP-conditional     a FP-conditional  
                       (a:3)
 ```      
 
-Item (f:3), (c:3), (a:3), (b:3), (p:3), (m:3), are identified as frequent item from the FP-tree 
+In our example it happened that all the FP-conditional tree are either empty or single pathed. But what happens if a conditional FP-tree is not a simple base case? What if it has multiple, deep branches? This is where the true recursive power of FP-Growth comes into play.  To illustrate this, let's consider a new hypothetical conditional FP-tree for an item 'z', with min_sup=10.
+
+```
+               (null)
+           +-----------+
+           :           :
+         (a:20)      (c:12)
+           :           :
+           :           :
+         (b:15)      (b:10)
+
+```
+
+
+
+Going back to our original example, item (f:3), (c:3), (a:3), (b:3), (p:3), (m:3), are identified as frequent item from the FP-tree 
 
 The final step is to generate the frequent itemsets from each of your conditional FP-trees. For each tree, you find all combinations of items, append the item you were mining for and assign the minimum support count of the nodes that make up that pattern's prefix path within that conditional tree
 From the p FP-conditional tree, c is the prefix of p and the minimum support containing c is 3, so (c,p:3) is a frequent pattern.
