@@ -276,6 +276,7 @@ From the p FP-conditional tree, c is the prefix of p and the minimum support con
 | f FP-conditional FP tree|                |
 
 
+
 In the above example it happened that all the FP-conditional tree are either empty or single pathed. But what happens if a conditional FP-tree is not a simple base case? What if it has multiple, deep branches? This is where the true **recursive** power of FP-Growth comes into play.  To illustrate this, let's consider a new hypothetical conditional FP-tree for an item 'z', with min_sup=10.  This tree has branches. It is not a single path. 
 
 ```
@@ -300,3 +301,19 @@ We go through the same procedure of identifying Conditional Pattern Base and the
    | c    |                            |                                           |                                 | 
    | a    |                            |                                           |                                 | 
    | b    | { (a) : 15, (c) : 10 }     | (a:15), (c,10)                            |  { (a) : 15, (c) : 10 }         |
+
+
+The b FP-conditional tree will become
+
+```
+            b FP-conditional
+              tree 
+
+               (null)
+           +-----------+
+           :           :
+         (a:15)      (c:10)
+
+```
+
+Then we could get the frequent item from of suffix b is (a,b):15 and (c,b):10. And as the b FP-conditional tree is from the z FP-conditional tree, we have (a,b,z):15 and (c,b,z):10 [note z is the suffix]
