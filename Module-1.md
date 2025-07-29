@@ -322,4 +322,4 @@ Now both the branch are single branched, we could get the frequent item from of 
 ## Association Rule ##
 
 - **Support of union itemsets**  (probability of the event that X and Y occurs together)
-  If X is a frequent itemset and Y is also a frequent itemset, does X and Y occur together frequently (does the itemset $Z= X \cup Y$ is also a frequent itemset, what is the support of Z? ). 
+  If X is a frequent itemset and Y is also a frequent itemset, does X and Y occur together frequently (does the itemset $Z= X \cup Y$ is also a frequent itemset, what is the support of Z? ).  Not support is symmetric the support of $X \cup Y$ is the same as the support of $Y \cup X$
