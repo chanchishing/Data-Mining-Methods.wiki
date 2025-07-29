@@ -246,16 +246,16 @@
 
 
 ```
-p FP-conditional       m FP-conditional    b FP-conditional     a FP-conditional    c FP-conditional     f FP-conditional
-  tree                   tree                tree                 tree                tree                 tree
+p FP-conditional     m FP-conditional    b FP-conditional     a FP-conditional    c FP-conditional     f FP-conditional
+  tree                 tree                tree                 tree                tree                 tree
  
-(null)                 (null)               (null)             (null)                 (null)               (null)
-   |                     |                                       |                      |
- (c:3)                 (f:3)                                   (f:3)                  (f:3)
-                         |                                       |
-                       (c:3)                                   (c:3)
-                         |
-                       (a:3)
+(null)                (null)               (null)             (null)                (null)               (null)
+   |                    |                                       |                     |
+ (c:3)                (f:3)                                   (f:3)                 (f:3)
+                        |                                       |
+                      (c:3)                                   (c:3)
+                        |
+                      (a:3)
 ```      
 
 Item (f:3), (c:3), (a:3), (b:3), (p:3), (m:3), are identified as frequent item from the FP-tree 
