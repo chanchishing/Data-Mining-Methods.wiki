@@ -327,11 +327,11 @@ Now both the branch are single branched, we could get the frequent item from of 
 
 - **Confidence**  (The conditional probability that X occurs given Y has already occurred)
 
-  $X \Rightarrow Y$
  
   $Condfidence=P(Y|X)=\frac{P(Y \cap X)}{P(X)}$
 
   Note Confidence is asymmetric, $P(Y|X)\ne P(X|Y)$
 
-  
+We can define respective threshold of Support and Confidence such that if $P(A \cap B)$ and $P(Y|X)$ is greater then certain values, then Y is associated with X, $X \Rightarrow Y$
+   
   
