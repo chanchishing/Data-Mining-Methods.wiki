@@ -317,3 +317,9 @@ The b FP-conditional tree will become
 ```
 
 Now both the branch are single branched, we could get the frequent item from of suffix b is (a,b):15 and (c,b):10. And as the b FP-conditional tree is from the z FP-conditional tree, we have (a,b,z):15 and (c,b,z):10 [note z is the suffix]
+
+
+## Association Rule ##
+
+- Support of union itemsets
+  If X is a frequent itemset and Y is also a frequent itemset, does X and Y occur together frequently (does the itemset $Z= X \cup Y$ is also a frequent itemset, what is the support of Z? ). 
