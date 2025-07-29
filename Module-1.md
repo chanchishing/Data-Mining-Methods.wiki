@@ -335,3 +335,4 @@ Now both the branch are single branched, we could get the frequent item from of 
 We can define respective threshold of Support and Confidence such that if $P(A \cap B)$ and $P(Y|X)$ is greater then certain values, then Y is associated with X, $X \Rightarrow Y$
    
   
+## Corelation ##
