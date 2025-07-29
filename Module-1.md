@@ -258,7 +258,7 @@ p FP-conditional     m FP-conditional    b FP-conditional     a FP-conditional  
                       (a:3)
 ```      
 
-In our example it happened that all the FP-conditional tree are either empty or single pathed. But what happens if a conditional FP-tree is not a simple base case? What if it has multiple, deep branches? This is where the true **recursive** power of FP-Growth comes into play.  To illustrate this, let's consider a new hypothetical conditional FP-tree for an item 'z', with min_sup=10.
+In our example it happened that all the FP-conditional tree are either empty or single pathed. But what happens if a conditional FP-tree is not a simple base case? What if it has multiple, deep branches? This is where the true **recursive** power of FP-Growth comes into play.  To illustrate this, let's consider a new hypothetical conditional FP-tree for an item 'z', with min_sup=10.  This tree has branches. It is not a single path. 
 
 ```
                (null)
@@ -271,6 +271,7 @@ In our example it happened that all the FP-conditional tree are either empty or 
 
 ```
 
+We go through the same procedure of identifying Conditional Pattern Base and then find the Frequent item of Conditional Pattern Base after that pruned the Conditional Pattern Base
 
 
 Going back to our original example, item (f:3), (c:3), (a:3), (b:3), (p:3), (m:3), are identified as frequent item from the FP-tree 
