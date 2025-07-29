@@ -294,6 +294,9 @@ In the above example it happened that all the FP-conditional tree are either emp
 
 We go through the same procedure of identifying Conditional Pattern Base and then find the Frequent item of Conditional Pattern Base after that pruned the Conditional Pattern Base
 
-c: {():12}
-a: {():20}
-b: { (a) : 15, (c) : 10 }
+
+   | item | Conditional Pattern Base   | frequent item of Conditional Pattern base | pruned Conditional Pattern Base |
+   |------|----------------------------|-------------------------------------------|---------------------------------|
+   | c    |                            |                                           |  | 
+   | a    |                            |                                           |  | 
+   | b    | { (a) : 15, (c) : 10 }     |                                           |  |
