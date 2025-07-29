@@ -260,5 +260,6 @@ p FP-conditional     m FP-conditional    b FP-conditional     a FP-conditional  
 
 Item (f:3), (c:3), (a:3), (b:3), (p:3), (m:3), are identified as frequent item from the FP-tree 
 
-From the p FP-conditional tree, c is the prefix of p, so (c,p:3) is a frequent pattern
+The final step is to generate the frequent itemsets from each of your conditional FP-trees. For each tree, you find all combinations of items, append the item you were mining for and assign the minimum support count of the nodes that make up that pattern's prefix path within that conditional tree
+From the p FP-conditional tree, c is the prefix of p and the minimum support containing c is 3, so (c,p:3) is a frequent pattern.
 
