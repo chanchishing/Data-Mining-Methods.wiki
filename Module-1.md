@@ -297,6 +297,6 @@ We go through the same procedure of identifying Conditional Pattern Base and the
 
    | item | Conditional Pattern Base   | frequent item of Conditional Pattern base | pruned Conditional Pattern Base |
    |------|----------------------------|-------------------------------------------|---------------------------------|
-   | c    |                            |                                           |  | 
-   | a    |                            |                                           |  | 
-   | b    | { (a) : 15, (c) : 10 }     |                                           |  |
+   | c    |                            |                                           |                                 | 
+   | a    |                            |                                           |                                 | 
+   | b    | { (a) : 15, (c) : 10 }     | (a:15), (c,10)                            |  { (a) : 15, (c) : 10 }         |
