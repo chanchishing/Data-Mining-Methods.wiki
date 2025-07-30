@@ -369,7 +369,7 @@ Now both the branch are single branched, we could get the frequent item from of 
 
 **Correlation Rule**: If A occurs, is B more (or less) likely to occur.  A third threshold, correlation, is added to the association rule.
 
-### Null transaction/Imbalance ratio ###
+### Null Transaction/Imbalance Ratio ###
 
 In doing correlation analysis, depending on situation, we may need to take into account of **Null Transaction** and **Imbalance Ratio**.
 
