@@ -385,7 +385,7 @@ In doing correlation analysis, depending on situation, we may need to take into 
 $Imbalance Ratio(A,B)=\dfrac{\lvert support(A)-support(B) \rvert \} {support(A)+support(B)-suport(A \cup B}$
 
 
-##Anti-monotonic and Monotonic property##
+## Anti-monotonic and Monotonic property/constraint ##
 
 - A property is anti-monotonic if, whenever a set **fails to satisfy** the property, all its supersets will also fail to satisfy the property.
   (e.g. If an itemset is not frequent (its support is not above the threshold), then any superset of this itemset will also not be frequent.)  
