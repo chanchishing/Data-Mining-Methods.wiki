@@ -342,4 +342,15 @@ We can define respective threshold of Support and Confidence such that if $P(A \
   $r_{A,B}= \dfrac{\sum_{i=1}^N(a_i-\overline{A})(b_i-\overline{B})}{N\ \sigma_A\ \sigma_B}=\dfrac{\sum_{i=1}^N(a_i)(b_i)-N\ \overline{A}\ \overline{B}}{N\ \sigma_A\ \sigma_B}$
 
 
-- **chi-square test** : for nominal attributes
+- **chi-square test** : for nominal attributes [More Details on test of Indepenence](https://github.com/chanchishing/Statistics-Class/wiki/Test-For-Homogeneity-and-Independence)
+
+  $\chi^2_{df=(r-1)\ (c-1)}=\sum_{i=1}^c \sum_{i=1}^r \dfrac {(o_{ij}-e_{ij})^2} {e_{ij}}$
+ 
+  $c$ and $r$ are no. of rows and columns count of confusion table
+ 
+
+  
+
+  The chi-square statistic is used to calculate a p-value. The p-value represents the probability of observing the data (or more extreme data) if the variables were truly independent. A small p-value (typically less than 0.05) suggests that the observed relationship is not likely due to chance, and we reject the null hypothesis of independence (**not corelated**). 
+
+- Correlation does **NOT** imply causality
