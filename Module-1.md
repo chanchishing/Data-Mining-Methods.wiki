@@ -332,10 +332,12 @@ Now both the branch are single branched, we could get the frequent item from of 
 
   Note Confidence is asymmetric, $P(Y|X)\ne P(X|Y)$
 
-We can define respective threshold of Support and Confidence such that if $P(A \cap B)$ and $P(Y|X)$ is greater then certain values, then Y is associated with X, $X \Rightarrow Y$
+**Association Rule**: We can define respective threshold of Support and Confidence such that if $P(A \cap B)$ and $P(Y|X)$ is greater then certain values, then Y is associated with X, $X \Rightarrow Y$
    
   
-## Correlation ##
+## Correlation Rule ##
+
+- Correlation does **NOT** imply causality
 
 - **Correlation Coefficient** : for numerical attributes
 
@@ -346,11 +348,13 @@ We can define respective threshold of Support and Confidence such that if $P(A \
 
   $\chi^2_{df=(r-1)\ (c-1)}=\sum_{i=1}^c \sum_{i=1}^r \dfrac {(o_{ij}-e_{ij})^2} {e_{ij}}$
  
-  $c$ and $r$ are no. of rows and columns count of confusion table
- 
+  where
 
-  
+  $e_{ij}=\dfrac{count(A=a_i)\ count(B=b_j)}{N}$
+
+  $c$ and $r$ are no. of rows and columns count of confusion table
+
 
   The chi-square statistic is used to calculate a p-value. The p-value represents the probability of observing the data (or more extreme data) if the variables were truly independent. A small p-value (typically less than 0.05) suggests that the observed relationship is not likely due to chance, and we reject the null hypothesis of independence (**not corelated**). 
 
-- Correlation does **NOT** imply causality
+**Correlation Rule**: If A occurs, is B more (or less) likely to occur.  A third threshold ,correlation, is added to the association rule.
