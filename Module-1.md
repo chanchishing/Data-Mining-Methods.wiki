@@ -368,3 +368,9 @@ Now both the branch are single branched, we could get the frequent item from of 
   | <1 |negative correlated|
 
 **Correlation Rule**: If A occurs, is B more (or less) likely to occur.  A third threshold, correlation, is added to the association rule.
+
+### Null transaction/Imbalance ratio ###
+
+In doing correlation analysis, depending on situation, we may need to take into account of **Null Transaction** and **Imbalance Ratio**.
+
+**Null Transaction**: Null transaction are those transactions that don't contain the itemsets that we are interested.  If the Null Transaction is dominant in number, it will skew the lift and $\chi^2$ measures (null-variant measures).  There are null-invariant measures to measure correlation, we could use these null-invariant measures if null transaction is dominant.
