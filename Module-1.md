@@ -6,6 +6,11 @@
 - Association rules
 - Correlation analysis
 
+- Patterns: itemsets, sequence, structure
+- Rules: associations, correlations, gradients
+- Dimensions: binary, categorical, quantitive
+- Meta-rule guided mining: use expert domain knowledge to look for rules and patterns
+
 ### Frequent Pattern Analysis Terminology ### 
 
 - **Itemset**: Set of item that are in the same transaction (e.g. brought together)
@@ -374,3 +379,7 @@ Now both the branch are single branched, we could get the frequent item from of 
 In doing correlation analysis, depending on situation, we may need to take into account of **Null Transaction** and **Imbalance Ratio**.
 
 **Null Transaction**: Null transaction are those transactions that don't contain the itemsets that we are interested.  If the Null Transaction is dominant in number, it will skew the lift and $\chi^2$ measures (null-variant measures).  There are null-invariant measures to measure correlation, we could use these null-invariant measures if null transaction is dominant.
+
+**Imbalance Ratio**: If the support of two itemsets is very imbalance, the correlation measures will be sensitive to small change of the support counts, therefore it is also important to check the Imbalance Ratio of the two itemsets before drawing conclusion on correlations.  If the imbalance ratio is close to zero, then we have two itemsets with balanced support. 
+
+$Imbalance Ratio(A,B)=\dfrac{\lvert support(A)-support(B) \rvert \} {support(A)+support(B)-suport(A \cup B}$
