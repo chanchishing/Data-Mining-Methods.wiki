@@ -335,4 +335,11 @@ Now both the branch are single branched, we could get the frequent item from of 
 We can define respective threshold of Support and Confidence such that if $P(A \cap B)$ and $P(Y|X)$ is greater then certain values, then Y is associated with X, $X \Rightarrow Y$
    
   
-## Corelation ##
+## Correlation ##
+
+- **Correlation Coefficient** : for numerical attributes
+
+  $r_{A,B}= \dfrac{\sum_{i=1}^N(a_i-\overline{A})(b_i-\overline{B})}{N\ \sigma_A\ \sigma_B}=\dfrac{\sum_{i=1}^N(a_i)(b_i)-N\ \overline{A}\ \overline{B}}{N\ \sigma_A\ \sigma_B}$
+
+
+- **chi-square test** : for nominal attributes
