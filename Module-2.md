@@ -57,18 +57,14 @@ The recursive partitioning stops when one or more of the following conditions ar
 - **No Remaining Attributes**: There are no more attributes to split on, but the samples still belong to different classes. The node becomes a leaf node, and its class label is usually determined by the majority class of the samples in that node.
 
 
-### 3. Making Predictions with the Tree
+### 3. Overfitting and Pruning
 
-Once the decision tree is built, classifying a new data point involves traversing the tree from the root. At each internal node, the corresponding attribute of the new data point is tested, and the appropriate branch is followed. This continues until a leaf node is reached, and the class label of that leaf node is the predicted class for the new data point.
+Decision trees can be prone to overfitting, leading to poor generalization on unseen data. To combat this, **pruning** techniques are used:
 
-### 4. Overfitting and Pruning
+- **Pre-pruning (Early Stopping)*8: Stops the tree growth prematurely by setting conditions like maximum depth, minimum samples per leaf, or minimum improvement in impurity required for a split.
+- **Post-pruning:** Builds the full tree first, and then removes branches or nodes that do not contribute significantly to predictive accuracy (often by using a validation set). Common methods include Reduced Error Pruning and Cost Complexity Pruning.
 
-Decision trees can be prone to \textbf{overfitting}, meaning they learn the training data too well, including noise and outliers, leading to poor generalization on unseen data. To combat this, \textbf{pruning} techniques are used:
-
-*   \textbf{Pre-pruning (Early Stopping):} Stops the tree growth prematurely by setting conditions like maximum depth, minimum samples per leaf, or minimum improvement in impurity required for a split.
-*   \textbf{Post-pruning:} Builds the full tree first, and then removes branches or nodes that do not contribute significantly to predictive accuracy (often by using a validation set). Common methods include Reduced Error Pruning and Cost Complexity Pruning.
-
-### 5. Advantages of Decision Tree Induction
+### 8. Advantages of Decision Tree Induction
 
 *   \textbf{Interpretability and Explainability:} Trees are easy to understand and visualize, often referred to as "white-box" models. The decision path can be traced and explained.
 *   \textbf{Handles Mixed Data Types:} Can handle both numerical and categorical data.
@@ -84,7 +80,7 @@ Decision trees can be prone to \textbf{overfitting}, meaning they learn the trai
 *   \textbf{Bias towards Dominant Classes:} If the dataset is imbalanced, the tree might be biased towards the majority class.
 *   \textbf{Complexity with Many Classes/Features:} Can become very large and complex with many classes or highly dimensional data, making them harder to interpret.
 
-In summary, Decision Tree Induction is a powerful and intuitive classification technique that builds a clear, rule-based model for predicting outcomes, widely used in various fields due to its interpretability and ability to handle diverse data types.
+
 
 
 
