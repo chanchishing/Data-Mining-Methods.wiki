@@ -76,7 +76,8 @@ Decision trees can be prone to overfitting, leading to poor generalization on un
 - **Post-pruning:** Builds the full tree first, and then removes branches or nodes that do not contribute significantly to predictive accuracy (often by using a validation set). Common methods include Reduced Error Pruning and Cost Complexity Pruning.
 
 
--------------
+### 4.  Other Metrics of Choosing Attributes of Splitting Node 
+
 **Gini Impurity:**
 
 Gini Impurity measures the likelihood of making a classification error if we randomly picked an item from a set and then guessed its class randomly based on the proportions within that set. The goal of the decision tree is to create splits that reduce this chance of error as much as possible.
