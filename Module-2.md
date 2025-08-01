@@ -38,10 +38,11 @@ Information Gain is based on the concept of entropy, which measures the impurity
 
  - **Information Gain:** It measures the expected reduction in entropy caused by partitioning the data according to an attribute $A$.
 
-   $$ \text{Gain}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v) $$
+   $\text{Gain}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \dfrac{|S_v|}{|S|} H(S_v)$
+
    where:
-   *   \( \text{Values}(A) \) is the set of all possible values for attribute \(A\).
-   *   \( S_v \) is the subset of \(S\) for which attribute \(A\) has value \(v\).
+   *   $\text{Values}(A)$ is the set of all possible values for attribute \(A\).
+   *   $S_v$ is the subset of $S$ for which attribute $A$ has value $v$.
    *   \( |S_v| \) is the number of examples in \(S_v\).
    *   \( |S| \) is the total number of examples in \(S\).
 
