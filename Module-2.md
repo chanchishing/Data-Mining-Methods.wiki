@@ -48,25 +48,14 @@ Information Gain is based on the concept of entropy, which measures the impurity
 
     The algorithm selects the attribute with the highest Information Gain.
 
-2.  **Gini Impurity (CART):**
-    Gini Impurity measures the probability of misclassifying a randomly chosen element from the set if it were randomly labeled according to the class distribution in the set. A lower Gini Impurity indicates higher purity.
-
-    *   **Gini Impurity:** For a given dataset \(S\) and \(p_i\) being the proportion of examples belonging to class \(i\):
-        $$ Gini(S) = 1 - \sum_{i=1}^{c} (p_i)^2 $$
-    When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
-
-3.  **Gain Ratio (C4.5):**
-    Information Gain has a bias towards attributes with a large number of distinct values (e.g., an ID number attribute would have very high gain but is not useful for generalization). Gain Ratio addresses this by normalizing Information Gain using a "split information" term, which considers the number and size of branches.
-
 #### c. Recursive Partitioning
 Once the best attribute is selected for a node, the data is split into subsets based on the values of that attribute, and a new child node is created for each subset. This process is then recursively applied to each child node (subset), effectively building subtrees.
 
 #### d. Stopping Conditions
 The recursive partitioning stops when one or more of the following conditions are met:
-*   \textbf{Homogeneity:} All samples in a node belong to the same class (perfectly pure node). This node becomes a leaf node with that class label.
-*   \textbf{No Remaining Attributes:} There are no more attributes to split on, but the samples still belong to different classes. The node becomes a leaf node, and its class label is usually determined by the majority class of the samples in that node.
-*   \textbf{Minimum Number of Samples:} The number of samples in a node falls below a predefined threshold. This is a pre-pruning technique to prevent overfitting.
-*   \textbf{Maximum Tree Depth:} The tree reaches a predefined maximum depth. Also a pre-pruning technique.
+- **Homogeneity**: All samples in a node belong to the same class (perfectly pure node). This node becomes a leaf node with that class label.
+- **No Remaining Attributes**: There are no more attributes to split on, but the samples still belong to different classes. The node becomes a leaf node, and its class label is usually determined by the majority class of the samples in that node.
+
 
 ### 3. Making Predictions with the Tree
 
