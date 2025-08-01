@@ -97,5 +97,9 @@ Gini Impurity measures the likelihood of making a classification error if we ran
 
 A lower Gini Impurity indicates higher purity.  When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
 
-3.  **Gain Ratio:**
-    Information Gain has a bias towards attributes with a large number of distinct values (e.g., an ID number attribute would have very high gain but is not useful for generalization). Gain Ratio addresses this by normalizing Information Gain using a "split information" term, which considers the number and size of branches.
+**Flaw of Information Gain**
+Information Gain has a bias towards attributes with a large number of distinct values (An extreme example would be the ID number attribute.  ID number have very high gain as each ID is unique, therefore its class is always pure.  But ID number is not useful for generalization). **Gain Ratio** addresses this by normalizing Information Gain using a "split information" term, which considers the number and size of branches.
+
+$GainRatio(S, A) = \dfrac{InformationGain(S, A)}{SplitInfo(S, A)}$
+
+$SplitInfo(S, A) = -\sum_{v \in Values(A)} \dfrac{|S_v|}{|S|} \log_2\left(\dfrac{|S_v|}{|S|}\right)$
