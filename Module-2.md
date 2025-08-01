@@ -14,6 +14,17 @@ A decision tree is a flowchart-like structure where:
 
 The goal is to create a tree that allows us to predict the class of a new data point by traversing the tree from the root node down to a leaf node, following the path dictated by the attribute values of the data point.
 
+- Advantages of Decision Tree Induction
+
+  - Interpretability and Explainability: Trees are easy to understand and visualize, often referred to as "white-box" models. The decision path can be traced and explained.
+
+- Disadvantages of Decision Tree Induction
+
+  - Greedy Approach: The greedy nature of the attribute selection (choosing the best split at each step) does not guarantee a globally optimal tree.
+
+  - Bias towards Dominant Classes: If the dataset is imbalanced, the tree might be biased towards the majority class.
+
+
 ### 2. The Induction Process (How it Works)
 
 Decision tree induction algorithms employ a greedy, top-down, recursive, divide-and-conquer strategy to build the tree.
@@ -63,25 +74,6 @@ Decision trees can be prone to overfitting, leading to poor generalization on un
 
 - **Pre-pruning (Early Stopping)**: Stops the tree growth prematurely by setting conditions like maximum depth, minimum samples per leaf, or minimum improvement in impurity required for a split.
 - **Post-pruning:** Builds the full tree first, and then removes branches or nodes that do not contribute significantly to predictive accuracy (often by using a validation set). Common methods include Reduced Error Pruning and Cost Complexity Pruning.
-
-### 8. Advantages of Decision Tree Induction
-
-*   \textbf{Interpretability and Explainability:} Trees are easy to understand and visualize, often referred to as "white-box" models. The decision path can be traced and explained.
-*   \textbf{Handles Mixed Data Types:} Can handle both numerical and categorical data.
-*   \textbf{No Feature Scaling Required:} Unlike some algorithms (e.g., SVMs, Neural Networks), decision trees are not sensitive to feature scaling.
-*   \textbf{Implicit Feature Selection:} Attributes that are not useful are simply not included in the tree.
-*   \textbf{Handles Non-linear Relationships:} Can model complex, non-linear relationships between features and the target variable.
-
-### 6. Disadvantages of Decision Tree Induction
-
-*   \textbf{Overfitting:} As mentioned, complex trees can easily overfit the training data.
-*   \textbf{Instability/High Variance:} Small variations in the training data can lead to a completely different tree structure. This is often mitigated by ensemble methods like Random Forests or Gradient Boosting.
-*   \textbf{Greedy Approach:} The greedy nature of the attribute selection (choosing the best split at each step) does not guarantee a globally optimal tree.
-*   \textbf{Bias towards Dominant Classes:} If the dataset is imbalanced, the tree might be biased towards the majority class.
-*   \textbf{Complexity with Many Classes/Features:} Can become very large and complex with many classes or highly dimensional data, making them harder to interpret.
-
-
-
 
 
 -------------
