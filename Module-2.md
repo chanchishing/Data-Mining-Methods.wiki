@@ -106,6 +106,6 @@ $GainRatio(S, A) = \dfrac{InformationGain(S, A)}{SplitInfo(S, A)}$
 
 $SplitInfo(S, A) = -\sum_{v \in Values(A)} \dfrac{|S_v|}{|S|} \log_2\left(\dfrac{|S_v|}{|S|}\right)$
 
-If an attribute creates many small, distinct branches (like ID number), then $\frac{|S_v|}{|S|}$ for each $v$ will be very small, and the SplitInformation will be high. This means the attribute is fragmenting the data significantly, $GainRatio$ will be small
+If an attribute creates many small distinct branches (like ID number), $|S_v|$ will be small. Then $\dfrac{|S_v|}{|S|}$ for each $v$ will be very small, and the "Split Information" will be high. $GainRatio$ will be small, not favoring it using attribute as the splitting node.
 
-If an attribute creates a few large, relatively even branches (e.g., Gender with 'Male'/'Female'), then SplitInformation will be lower. This means the attribute is dividing the data into a manageable number of substantial subsets.
+If an attribute creates a few large, relatively even branches (e.g., Gender with 'Male'/'Female'), then "Split Information" will be lower.  This means the attribute is dividing the data into a manageable number of substantial subset, favoring choosing the attribute as the splitting node. 
