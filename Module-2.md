@@ -137,9 +137,11 @@ Where:
 For classification, we want to find the class `C` that has the maximum posterior probability given a set of features $X = \{X_1, X_2, ..., X_n\}$.
 
 So, we want to calculate:
-$P(\text{Class}|X_1, X_2, ..., X_n) = \frac{P(X_1, X_2, ..., X_n|\text{Class}) * P(\text{Class})}{P(X_1, X_2, ..., X_n)}$
+$P(\text{Class}|X_1, X_2, ..., X_n) = \dfrac{P(X_1, X_2, ..., X_n|\text{Class}) * P(\text{Class})}{P(X_1, X_2, ..., X_n)}$
 
-Since $P(X_1, X_2, ..., X_n)$ (the evidence) is constant for all classes, we can ignore it for classification purposes (we're only interested in comparing numerators to find the maximum). Our goal simplifies to:
+Since $P(X_1, X_2, ..., X_n)$ (the evidence) is constant for all classes, we can ignore it for classification purposes (we're only interested in comparing numerators to find the maximum). 
+
+Our goal simplifies to:
 
 $\text{Class} = \text{argmax}_{\text{Class}} [P(X_1, X_2, ..., X_n|\text{Class}) * P(\text{Class})]$
 
@@ -152,8 +154,11 @@ Naive Bayes simplifies this by making a strong assumption: **all features are co
 What does this mean? It means the presence or absence of a particular feature does not affect the presence or absence of any other feature, *given the class*.
 
 So, according to the naive assumption:
+
 $P(X_1, X_2, ..., X_n|\text{Class}) = P(X_1|\text{Class}) * P(X_2|\text{Class}) * ... * P(X_n|\text{Class})$
+
 Or, more compactly:
+
 $P(X_1, X_2, ..., X_n|\text{Class}) = \prod_{i=1}^{n} P(X_i|\text{Class})$
 
 This assumption is often unrealistic in real-world scenarios (e.g., in weather prediction, "sunny" and "high temperature" are often correlated). However, despite this simplifying assumption, Naive Bayes often performs surprisingly well in practice. This is because it doesn't need to estimate the probabilities perfectly, but rather to rank them correctly for classification.
