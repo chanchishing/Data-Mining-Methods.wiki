@@ -77,11 +77,16 @@ Decision trees can be prone to overfitting, leading to poor generalization on un
 
 
 -------------
-2.  **Gini Impurity (CART):**
-    Gini Impurity measures the probability of misclassifying a randomly chosen element from the set if it were randomly labeled according to the class distribution in the set. A lower Gini Impurity indicates higher purity.
+**Gini Impurity:**
 
-    *   **Gini Impurity:** For a given dataset \(S\) and \(p_i\) being the proportion of examples belonging to class \(i\):
-        $$ Gini(S) = 1 - \sum_{i=1}^{c} (p_i)^2 $$
+Gini Impurity measures the likelihood of making a classification error if we randomly picked an item from a set and then guessed its class based on the proportions within that set. The goal of the decision tree is to create splits that reduce this chance of error as much as possible.  A lower Gini Impurity indicates higher purity.
+
+- **Gini Impurity**: 
+
+  $Gini(S) = 1 - \sum_{i=1}^{c} (p_i)^2$
+
+  For a given dataset $S$ and $p_i$ being the proportion of examples belonging to class $i$
+
     When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
 
 3.  **Gain Ratio:**
