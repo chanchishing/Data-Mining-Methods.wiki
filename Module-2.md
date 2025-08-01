@@ -79,7 +79,7 @@ Decision trees can be prone to overfitting, leading to poor generalization on un
 -------------
 **Gini Impurity:**
 
-Gini Impurity measures the likelihood of making a classification error if we randomly picked an item from a set and then guessed its class based on the proportions within that set. The goal of the decision tree is to create splits that reduce this chance of error as much as possible.  A lower Gini Impurity indicates higher purity.
+Gini Impurity measures the likelihood of making a classification error if we randomly picked an item from a set and then guessed its class based on the proportions within that set. The goal of the decision tree is to create splits that reduce this chance of error as much as possible.
 
 - **Gini Impurity**: 
 
@@ -87,7 +87,7 @@ Gini Impurity measures the likelihood of making a classification error if we ran
 
   For a given dataset $S$ and $p_i$ being the proportion of examples belonging to class $i$
 
-    When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
+  A lower Gini Impurity indicates higher purity.  When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
 
 3.  **Gain Ratio:**
     Information Gain has a bias towards attributes with a large number of distinct values (e.g., an ID number attribute would have very high gain but is not useful for generalization). Gain Ratio addresses this by normalizing Information Gain using a "split information" term, which considers the number and size of branches.
