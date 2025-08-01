@@ -110,3 +110,96 @@ $SplitInfo(S, A) = -\sum_{v \in Values(A)} \dfrac{|S_v|}{|S|} \log_2\left(\dfrac
 If an attribute creates many small distinct branches (like ID number), $|S_v|$ will be small. Then $\dfrac{|S_v|}{|S|}$ for each $v$ will be small, and the "Split Information" will be high. As a result $GainRatio$ will be small, not favoring using the attribute as the splitting node.
 
 If an attribute creates a few large, relatively even branches (e.g., Gender with 'Male'/'Female'), then "Split Information" will be lower.  This means the attribute is dividing the data into a manageable number of substantial subset, favoring choosing the attribute as the splitting node. 
+  
+
+
+## Navie Bayes Classifier ##
+
+The Naive Bayes Classifier is based on Bayes' Theorem and operates under a "naive" assumption of conditional independence among features.
+
+### 1. Bayes' Theorem
+
+Bayes' Theorem:
+
+$P(A|B) = \dfrac{P(B|A) * P(A)}{P(B)}$
+
+Where:
+- $P(A|B)$: **Posterior Probability** - The probability of event A happening given that event B has happened. 
+
+- $P(B|A)$: **Likelihood** - The probability of event B happening given that event A has happened.
+
+- $P(A)$: **Prior Probability** - The initial probability of event A happening, before considering any evidence.
+
+- $P(B)$: **Evidence** - The probability of event B happening.
+
+### 2. Applying to Classification
+
+For classification, we want to find the class `C` that has the maximum posterior probability given a set of features $X = \{X_1, X_2, ..., X_n\}$.
+
+So, we want to calculate:
+$P(\text{Class}|X_1, X_2, ..., X_n) = \frac{P(X_1, X_2, ..., X_n|\text{Class}) * P(\text{Class})}{P(X_1, X_2, ..., X_n)}$
+
+Since $P(X_1, X_2, ..., X_n)$ (the evidence) is constant for all classes, we can ignore it for classification purposes (we're only interested in comparing numerators to find the maximum). Our goal simplifies to:
+
+$\text{Class} = \text{argmax}_{\text{Class}} [P(X_1, X_2, ..., X_n|\text{Class}) * P(\text{Class})]$
+
+### 3. The "Naive" Assumption
+
+Here's where the "Naive" part comes in. Calculating $P(X_1, X_2, ..., X_n|\text{Class})$ directly for many features can be computationally very expensive or even impossible due to data sparsity (you might not have enough examples for every combination of features).
+
+Naive Bayes simplifies this by making a strong assumption: **all features are conditionally independent of each other given the class.**
+
+What does this mean? It means the presence or absence of a particular feature does not affect the presence or absence of any other feature, *given the class*.
+
+So, according to the naive assumption:
+$P(X_1, X_2, ..., X_n|\text{Class}) = P(X_1|\text{Class}) * P(X_2|\text{Class}) * ... * P(X_n|\text{Class})$
+Or, more compactly:
+$P(X_1, X_2, ..., X_n|\text{Class}) = \prod_{i=1}^{n} P(X_i|\text{Class})$
+
+This assumption is often unrealistic in real-world scenarios (e.g., in weather prediction, "sunny" and "high temperature" are often correlated). However, despite this simplifying assumption, Naive Bayes often performs surprisingly well in practice. This is because it doesn't need to estimate the probabilities perfectly, but rather to rank them correctly for classification.
+
+### 4. The Naive Bayes Classification Rule
+
+Substituting the naive assumption back into our simplified classification goal, we get:
+
+$\text{Class} = \text{argmax}_{\text{Class}} [P(\text{Class}) * \prod_{i=1}^{n} P(X_i|\text{Class})]$
+
+### 5. How it Works (Training and Prediction)
+
+**Training Phase:**
+1.  **Calculate Prior Probabilities ($P(\text{Class})$):** For each class, simply count how many times it appears in the training data and divide by the total number of training examples.
+2.  **Calculate Likelihoods ($P(X_i|\text{Class})$):** For each feature and each class, calculate the probability of that feature's value occurring given that class.
+    *   **Categorical Features:** This is done by counting frequencies. E.g., for `Gender` and `Class=Buy`, `P(Gender=Male|Class=Buy)` would be the count of 'Male' customers who 'Buy' divided by the total number of customers who 'Buy'.
+    *   **Continuous Features:** Often, a probability distribution is assumed, most commonly a Gaussian (Normal) distribution. For each feature $X_i$ and each class, the mean and standard deviation of $X_i$ for that class are calculated. Then, the probability density function is used to get the likelihood for a new value.
+
+**Prediction Phase:**
+1.  For a new, unseen data point with features $\{X_1, ..., X_n\}$:
+2.  For each possible class:
+    *   Calculate $P(\text{Class}) * \prod_{i=1}^{n} P(X_i|\text{Class})$ using the probabilities learned during training.
+3.  The class that yields the highest value from this calculation is the predicted class for the new data point.
+
+### 6. Types of Naive Bayes Classifiers
+
+Different types exist depending on the distribution assumption for the likelihoods $P(X_i|\text{Class})$:
+
+*   **Gaussian Naive Bayes:** Assumes features follow a Gaussian (normal) distribution. Used for continuous data.
+*   **Multinomial Naive Bayes:** Used for discrete counts (e.g., word counts in text classification). Popular for spam filtering.
+*   **Bernoulli Naive Bayes:** Used for binary features (e.g., whether a word appears in a document or not).
+
+### 7. Advantages of Naive Bayes
+
+*   **Simple and Fast:** Easy to implement and computationally efficient for both training and prediction.
+*   **Scalable:** Performs well with large datasets and high-dimensional features.
+*   **Good for Text Classification:** Particularly effective in natural language processing tasks like spam detection and sentiment analysis due to the nature of word frequency data.
+*   **Handles Missing Data:** Can naturally handle missing values by simply ignoring the corresponding terms in the product calculation.
+*   **Performs well with small training data:** Can still yield good results even with a relatively small amount of training data compared to more complex models.
+
+### 8. Disadvantages of Naive Bayes
+
+*   **"Naive" Assumption:** The strong independence assumption often doesn't hold true in real-world data, which can sometimes limit its accuracy.
+*   **Zero-Frequency Problem:** If a categorical feature value doesn't appear with a particular class in the training data, its likelihood will be zero. This can cause the entire posterior probability for that class to become zero. (This is usually addressed using **Laplace Smoothing** or Lidstone smoothing, where a small "add-one" count is added to all probabilities).
+*   **Poor Probability Estimator:** While it's great for classification (predicting the most likely class), the actual probability values it outputs might not be accurate or well-calibrated.
+
+---
+
+In essence, Naive Bayes Classifier is a probabilistic approach to classification that leverages Bayes' theorem with a crucial (and sometimes unrealistic) independence assumption to make it computationally feasible and surprisingly effective for many real-world problems.
