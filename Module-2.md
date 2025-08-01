@@ -76,7 +76,7 @@ Decision trees can be prone to overfitting, leading to poor generalization on un
 - **Post-pruning:** Builds the full tree first, and then removes branches or nodes that do not contribute significantly to predictive accuracy (often by using a validation set). Common methods include Reduced Error Pruning and Cost Complexity Pruning.
 
 
-### 4.  Other Metrics of Choosing Attributes of Splitting Node 
+### 4.  Other Metrics of Choosing Attributes as the Splitting Node 
 
 **Gini Impurity:**
 
