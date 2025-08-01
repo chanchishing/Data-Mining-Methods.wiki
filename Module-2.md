@@ -43,8 +43,8 @@ Information Gain is based on the concept of entropy, which measures the impurity
    where:
    *   $\text{Values}(A)$ is the set of all possible values for attribute \(A\).
    *   $S_v$ is the subset of $S$ for which attribute $A$ has value $v$.
-   *   \( |S_v| \) is the number of examples in \(S_v\).
-   *   \( |S| \) is the total number of examples in \(S\).
+   *   $|S_v|$ is the number of examples in $S_v$.
+   *   $|S|$ is the total number of examples in $S$.
 
     The algorithm selects the attribute with the highest Information Gain.
 
@@ -96,3 +96,16 @@ Decision trees can be prone to \textbf{overfitting}, meaning they learn the trai
 *   \textbf{Complexity with Many Classes/Features:} Can become very large and complex with many classes or highly dimensional data, making them harder to interpret.
 
 In summary, Decision Tree Induction is a powerful and intuitive classification technique that builds a clear, rule-based model for predicting outcomes, widely used in various fields due to its interpretability and ability to handle diverse data types.
+
+
+
+-------------
+2.  **Gini Impurity (CART):**
+    Gini Impurity measures the probability of misclassifying a randomly chosen element from the set if it were randomly labeled according to the class distribution in the set. A lower Gini Impurity indicates higher purity.
+
+    *   **Gini Impurity:** For a given dataset \(S\) and \(p_i\) being the proportion of examples belonging to class \(i\):
+        $$ Gini(S) = 1 - \sum_{i=1}^{c} (p_i)^2 $$
+    When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
+
+3.  **Gain Ratio (C4.5):**
+    Information Gain has a bias towards attributes with a large number of distinct values (e.g., an ID number attribute would have very high gain but is not useful for generalization). Gain Ratio addresses this by normalizing Information Gain using a "split information" term, which considers the number and size of branches.
