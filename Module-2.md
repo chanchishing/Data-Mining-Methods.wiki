@@ -61,7 +61,7 @@ The recursive partitioning stops when one or more of the following conditions ar
 
 Decision trees can be prone to overfitting, leading to poor generalization on unseen data. To combat this, **pruning** techniques are used:
 
-- **Pre-pruning (Early Stopping)*8: Stops the tree growth prematurely by setting conditions like maximum depth, minimum samples per leaf, or minimum improvement in impurity required for a split.
+- **Pre-pruning (Early Stopping)**: Stops the tree growth prematurely by setting conditions like maximum depth, minimum samples per leaf, or minimum improvement in impurity required for a split.
 - **Post-pruning:** Builds the full tree first, and then removes branches or nodes that do not contribute significantly to predictive accuracy (often by using a validation set). Common methods include Reduced Error Pruning and Cost Complexity Pruning.
 
 ### 8. Advantages of Decision Tree Induction
