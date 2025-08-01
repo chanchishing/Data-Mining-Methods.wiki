@@ -89,11 +89,11 @@ Gini Impurity measures the likelihood of making a classification error if we ran
 
   Note: 
   
-  $p_i$ is the probability of randomly pick an instance from the set belonging to the class and 
+  $p_i$ is the probability of randomly pick an instance from the set belonging to the class 
 
   $p_i$ will also be the probability of guessing for the class when guessing randomly based on the proportions of the class in the set
 
-  $(p_i)^2$ will then be the probability of the guess is correct.
+  $p_i \cdot p_i =p_i^2$ will then be the probability of the guess is correct.
 
 A lower Gini Impurity indicates higher purity.  When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
 
