@@ -57,7 +57,7 @@ Information Gain is based on the concept of entropy, which measures the impurity
    *   $|S_v|$ is the number of examples in $S_v$.
    *   $|S|$ is the total number of examples in $S$.
 
-    The algorithm selects the attribute with the highest Information Gain.
+    The algorithm selects the attribute with the highest Information Gain among all the attributes in the data sampled as the splittig node.
 
 #### c. Recursive Partitioning
 Once the best attribute is selected for a node, the data is split into subsets based on the values of that attribute, and a new child node is created for each subset. This process is then recursively applied to each child node (subset), effectively building subtrees.
