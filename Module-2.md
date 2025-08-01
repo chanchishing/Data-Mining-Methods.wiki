@@ -95,11 +95,17 @@ Gini Impurity measures the likelihood of making a classification error if we ran
 
   $p_i \cdot p_i =p_i^2$ will then be the probability of the guess is correct.
 
-A lower Gini Impurity indicates higher purity.  When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
+A lower Gini Impurity indicates higher purity.  When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.  
 
-**Flaw of Information Gain**
+&nbsp;  
+**Gain Ratio** - to address flaw of Information Gain
+
 Information Gain has a bias towards attributes with a large number of distinct values (An extreme example would be the ID number attribute.  ID number have very high gain as each ID is unique, therefore its class is always pure.  But ID number is not useful for generalization). **Gain Ratio** addresses this by normalizing Information Gain using a "split information" term, which considers the number and size of branches.
 
 $GainRatio(S, A) = \dfrac{InformationGain(S, A)}{SplitInfo(S, A)}$
 
 $SplitInfo(S, A) = -\sum_{v \in Values(A)} \dfrac{|S_v|}{|S|} \log_2\left(\dfrac{|S_v|}{|S|}\right)$
+
+If an attribute creates many small, distinct branches (like ID number), then $\frac{|S_v|}{|S|}$ for each $v$ will be very small, and the SplitInformation will be high. This means the attribute is fragmenting the data significantly, $GainRatio$ will be small
+
+If an attribute creates a few large, relatively even branches (e.g., Gender with 'Male'/'Female'), then SplitInformation will be lower. This means the attribute is dividing the data into a manageable number of substantial subsets.
