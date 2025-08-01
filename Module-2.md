@@ -1,43 +1,49 @@
 
+## Decision Tree Induction ##
 
-Decision Tree Induction in classification is a supervised learning algorithm used to build a model (a decision tree) that predicts the class or category of a target variable based on several input features. It's a non-parametric method, meaning it makes no assumptions about the underlying distribution of the data.
+Decision Tree Induction in classification is a supervised learning algorithm used to build a model (a decision tree) that predicts the class or category of a target variable based on several input features.
+
 
 ### 1. What is a Decision Tree?
 
 A decision tree is a flowchart-like structure where:
-*   An \textbf{internal node} represents a "test" on an attribute (e.g., is outlook sunny?).
-*   Each \textbfbranch} (edge) represents the outcome of the test.
-*   A \textbf{leaf node} (or terminal node) represents a class label (the decision or prediction).
-*   The \textbf{root node} is the topmost node, representing the entire dataset.
+*   An internal node represents a "test" on an attribute (e.g., is outlook sunny?).
+*   Each edge represents the outcome of the test.
+*   A leaf node (or terminal node) represents a class label (the decision or prediction).
+*   The root node is the topmost node, representing the entire dataset.
 
 The goal is to create a tree that allows us to predict the class of a new data point by traversing the tree from the root node down to a leaf node, following the path dictated by the attribute values of the data point.
 
 ### 2. The Induction Process (How it Works)
 
-Decision tree induction algorithms (like ID3, C4.5, CART) typically employ a greedy, top-down, recursive, divide-and-conquer strategy to build the tree.
+Decision tree induction algorithms employ a greedy, top-down, recursive, divide-and-conquer strategy to build the tree.
 
-Here are the key steps:
+Key steps:
 
 #### a. Start with the Root Node
 The process begins with the entire training dataset at the root node.
 
 #### b. Attribute Selection Measure (Splitting Criterion)
-This is the most crucial step. At each node, the algorithm needs to decide which attribute to split on to best partition the data. The goal is to choose an attribute that creates the "purest" possible child nodes. Purity refers to how homogeneous the child nodes are with respect to the target class. Common measures include:
+At each node, the algorithm needs to decide which attribute to split on to best partition the data. The goal is to choose an attribute that creates the "purest" possible child nodes. Purity refers to how homogeneous the child nodes are with respect to the target class.  The most common measure is **Information Gain**.
 
-1.  **Information Gain (ID3, C4.5):**
-    Information Gain is based on the concept of \textbf{entropy}, which measures the impurity or disorder of a set of examples. A perfectly homogeneous set (all belonging to the same class) has an entropy of 0. A set with equal numbers of examples for all classes has maximum entropy.
+**Information Gain:**
 
-    *   **Entropy:** For a given dataset \(S\), if \(p_i\) is the proportion of examples in \(S\) that belong to class \(i\), the entropy is calculated as:
-        $$ H(S) = - \sum_{i=1}^{c} p_i \log_2(p_i) $$
-        where \(c\) is the number of classes.
+Information Gain is based on the concept of entropy, which measures the impurity or disorder of a set of examples. A perfectly homogeneous set (all belonging to the same class) has an entropy of 0. A set with equal numbers of examples for all classes has maximum entropy.
 
-    *   **Information Gain:** It measures the expected reduction in entropy caused by partitioning the data according to an attribute \(A\).
-        $$ \text{Gain}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v) $$
-        where:
-        *   \( \text{Values}(A) \) is the set of all possible values for attribute \(A\).
-        *   \( S_v \) is the subset of \(S\) for which attribute \(A\) has value \(v\).
-        *   \( |S_v| \) is the number of examples in \(S_v\).
-        *   \( |S| \) is the total number of examples in \(S\).
+ - **Entropy:** For a given dataset $S$, if $p_i$ is the proportion of examples in $S$ that belong to class $i$, the entropy is calculated as:
+
+   $H(S) = - \sum_{i=1}^{c} p_i \log_2(p_i)$
+
+   where $c$ is the number of classes.
+
+ - **Information Gain:** It measures the expected reduction in entropy caused by partitioning the data according to an attribute $A$.
+
+   $$ \text{Gain}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v) $$
+   where:
+   *   \( \text{Values}(A) \) is the set of all possible values for attribute \(A\).
+   *   \( S_v \) is the subset of \(S\) for which attribute \(A\) has value \(v\).
+   *   \( |S_v| \) is the number of examples in \(S_v\).
+   *   \( |S| \) is the total number of examples in \(S\).
 
     The algorithm selects the attribute with the highest Information Gain.
 
