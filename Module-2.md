@@ -84,5 +84,5 @@ Decision trees can be prone to overfitting, leading to poor generalization on un
         $$ Gini(S) = 1 - \sum_{i=1}^{c} (p_i)^2 $$
     When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.
 
-3.  **Gain Ratio (C4.5):**
+3.  **Gain Ratio:**
     Information Gain has a bias towards attributes with a large number of distinct values (e.g., an ID number attribute would have very high gain but is not useful for generalization). Gain Ratio addresses this by normalizing Information Gain using a "split information" term, which considers the number and size of branches.
