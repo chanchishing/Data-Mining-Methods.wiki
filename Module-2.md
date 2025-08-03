@@ -169,6 +169,11 @@ Substituting the naive assumption back into our simplified classification goal, 
 
 $\text{Class} = \text{argmax}_{\text{Class}} [P(\text{Class}) * \prod_{i=1}^{n} P(X_i|\text{Class})]$
 
+$\text{Class} = \text{argmax}_{\text{Class}} [ \prod_i^n P(X_i|\text{Class}) * P(\text{Class})]$
+
+$\text{Class} = \text{argmax}_{\text{Class}} [ \prod_\limits_{i}^n P(X_i|\text{Class}) * P(\text{Class})]$
+
+
 ### 5. How it Works (Training and Prediction)
 
 **Training Phase:**
