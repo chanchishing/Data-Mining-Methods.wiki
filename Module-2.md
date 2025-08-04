@@ -171,7 +171,7 @@ $\text{Class} = \text{argmax}_{\text{Class}} [P(\text{Class}) * \prod_{i=1}^{n} 
 
 $\text{Class} = \text{argmax}_{\text{Class}} [ \prod_i^n P(X_i|\text{Class}) * P(\text{Class})]$
 
-$\prod\limits_{i=0}^n A =  \prod\limits_{i=0}^n  C * D$
+$\prod\limits_{i=0}^n A =  \prod\limits_{i=0}^n  C_{i,j} * \prod\limits_{j=0}^n D_{i,j}$
 
 
 ### 5. How it Works (Training and Prediction)
