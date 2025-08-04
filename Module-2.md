@@ -176,4 +176,6 @@ Substituting the naive assumption back into our simplified classification goal, 
 $Class = argmax_{Class} [ \prod\limits_{i=0}^n P(X_i|\text{Class}) * P(\text{Class})]$
 
 
-*   **Zero-Frequency Problem:** If a categorical feature value doesn't appear with a particular class in the training data, its likelihood will be zero. 
+*   **Zero-Frequency Problem:** If a categorical feature value doesn't appear with a particular class in the training data, it will make the whole producto of $\prod\limits_{i=0}^n P(X_i|\text{Class})$ be zero. In this situation, a small "pseudo-count" of 1 (known as **Laplace Smoothing**) to all feature counts of the data/observation. This ensures that no probability ever becomes exactly zero.
+
+$P(X_i = v | \text{Class}_k) = \frac{\text{count}(X_i=v, \text{Class}_k) + 1}{\text{count}(\text{Class}_k) + 1 \cdot N_i}$ 
