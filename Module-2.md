@@ -175,42 +175,5 @@ Substituting the naive assumption back into our simplified classification goal, 
 
 $Class = argmax_{Class} [ \prod\limits_{i=0}^n P(X_i|\text{Class}) * P(\text{Class})]$
 
-### 5. How it Works (Training and Prediction)
 
-**Training Phase:**
-1.  **Calculate Prior Probabilities ($P(\text{Class})$):** For each class, simply count how many times it appears in the training data and divide by the total number of training examples.
-2.  **Calculate Likelihoods ($P(X_i|\text{Class})$):** For each feature and each class, calculate the probability of that feature's value occurring given that class.
-    *   **Categorical Features:** This is done by counting frequencies. E.g., for `Gender` and `Class=Buy`, `P(Gender=Male|Class=Buy)` would be the count of 'Male' customers who 'Buy' divided by the total number of customers who 'Buy'.
-    *   **Continuous Features:** Often, a probability distribution is assumed, most commonly a Gaussian (Normal) distribution. For each feature $X_i$ and each class, the mean and standard deviation of $X_i$ for that class are calculated. Then, the probability density function is used to get the likelihood for a new value.
-
-**Prediction Phase:**
-1.  For a new, unseen data point with features $\{X_1, ..., X_n\}$:
-2.  For each possible class:
-    *   Calculate $P(\text{Class}) * \prod_{i=1}^{n} P(X_i|\text{Class})$ using the probabilities learned during training.
-3.  The class that yields the highest value from this calculation is the predicted class for the new data point.
-
-### 6. Types of Naive Bayes Classifiers
-
-Different types exist depending on the distribution assumption for the likelihoods $P(X_i|\text{Class})$:
-
-*   **Gaussian Naive Bayes:** Assumes features follow a Gaussian (normal) distribution. Used for continuous data.
-*   **Multinomial Naive Bayes:** Used for discrete counts (e.g., word counts in text classification). Popular for spam filtering.
-*   **Bernoulli Naive Bayes:** Used for binary features (e.g., whether a word appears in a document or not).
-
-### 7. Advantages of Naive Bayes
-
-*   **Simple and Fast:** Easy to implement and computationally efficient for both training and prediction.
-*   **Scalable:** Performs well with large datasets and high-dimensional features.
-*   **Good for Text Classification:** Particularly effective in natural language processing tasks like spam detection and sentiment analysis due to the nature of word frequency data.
-*   **Handles Missing Data:** Can naturally handle missing values by simply ignoring the corresponding terms in the product calculation.
-*   **Performs well with small training data:** Can still yield good results even with a relatively small amount of training data compared to more complex models.
-
-### 8. Disadvantages of Naive Bayes
-
-*   **"Naive" Assumption:** The strong independence assumption often doesn't hold true in real-world data, which can sometimes limit its accuracy.
-*   **Zero-Frequency Problem:** If a categorical feature value doesn't appear with a particular class in the training data, its likelihood will be zero. This can cause the entire posterior probability for that class to become zero. (This is usually addressed using **Laplace Smoothing** or Lidstone smoothing, where a small "add-one" count is added to all probabilities).
-*   **Poor Probability Estimator:** While it's great for classification (predicting the most likely class), the actual probability values it outputs might not be accurate or well-calibrated.
-
----
-
-In essence, Naive Bayes Classifier is a probabilistic approach to classification that leverages Bayes' theorem with a crucial (and sometimes unrealistic) independence assumption to make it computationally feasible and surprisingly effective for many real-world problems.
+*   **Zero-Frequency Problem:** If a categorical feature value doesn't appear with a particular class in the training data, its likelihood will be zero. 
