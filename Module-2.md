@@ -171,7 +171,7 @@ This assumption is often unrealistic in real-world scenarios (e.g., in weather p
 
 ### 4. The Naive Bayes Classification Rule
 
-Substituting the naive assumption back into our simplified classification goal, we get:
+Substituting the naive assumption back into our simplified classification goal, we get the below, the predicted class of a new data will be the class with the highest posterior probability.
 
 $Class = argmax_{Class} [ \prod\limits_{i=0}^n P(X_i|\text{Class}) * P(\text{Class})]$
 
