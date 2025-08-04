@@ -149,9 +149,15 @@ $\text{Class} = \text{argmax}_{\text{Class}} [P(X_1, X_2, ..., X_n|\text{Class})
 
 Here's where the "Naive" part comes in. Calculating $P(X_1, X_2, ..., X_n|\text{Class})$ directly for many features can be computationally very expensive or even impossible due to data sparsity (you might not have enough examples for every combination of features).
 
-Naive Bayes simplifies this by making a strong assumption: **all features are conditionally independent of each other given the class.**
+Naive Bayes simplifies this by making a **Strong Assumption**: _all features are conditionally independent of each other given the class._
 
-What does this mean? It means the presence or absence of a particular feature does not affect the presence or absence of any other feature, *given the class*.
+What does this mean? It means the presence or absence of a particular feature does not affect the presence or absence of any other feature, *given the class*.  If you fix or know the state of $C$ (Class), then $A$ and $B$ become independent of each other. The relationship between $A$ and $B$ is "explained away" or "blocked" by $C$.  Mathematically, it is assumed that:
+
+$P(A, B | C) = P(A | C) \cdot P(B | C)$
+
+Equivalently the assumption also means, $P(A | B, C) = P(A | C)$ (Knowing B gives no more info about A once C is known)
+
+And, $P(B | A, C) = P(B | C)$ (Knowing A gives no more info about B once C is known)
 
 So, according to the naive assumption:
 
