@@ -329,12 +329,12 @@ These tables specify the probabilities of each variable, given the states of its
 This Bayesian Belief Network allows you to:
 
 1.  **Calculate Joint Probabilities:** You can compute the probability of any combination of events (e.g., P(Rain=T, Sprinkler=T, Grass Wet=T)) by multiplying the relevant CPT entries. The full joint probability distribution can be factored as:
+
+
     `P(Rain, Sprinkler, Grass Wet) = P(Rain) * P(Sprinkler | Rain) * P(Grass Wet | Rain, Sprinkler)`
 
-2.  **Perform Inference (Probabilistic Reasoning):** This is the main power of BBNs. You can:
+2.  **Perform Inference (Probabilistic Reasoning):** This is the main power of BBNs. Such as :
     *   **Predict:** Given causes, predict effects (e.g., "If it rains, how likely is the grass wet?").
-    *   **Diagnose:** Given effects, infer causes (e.g., "If the grass is wet, what's the probability it rained?"). This often involves using Bayes' Theorem.
-    *   **Intercausal Reasoning (Explaining Away):** Observe how knowing one cause for an effect can change the probability of another cause (e.g., "If the grass is wet and I know the sprinkler is on, then the probability of rain goes down.").
 
 In summary, this Bayesian Belief Network provides a structured way to represent and reason about the uncertain relationships between rain, sprinkler usage, and the state of the grass.
 
