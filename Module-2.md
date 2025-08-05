@@ -409,3 +409,26 @@ This Bayesian Belief Network allows you to:
         $P(\text{Grass Wet = T} | \text{Rain = T}) = \dfrac{0.2727}{0.3}$
         $P(\text{Grass Wet = T} | \text{Rain = T}) = 0.909$
 
+## Support Vector Machines (SVM) ##
+
+SVM is a powerful and highly effective classification method that aims to find the optimal boundary between classes.
+
+**1. The Core Idea: The Hyperplane**
+The primary goal of an SVM is to find a **hyperplane** (a line in 2D, a plane in 3D, etc.) that best separates the data points of different classes in the feature space.  Once this hyperplane is found, a new data point is classified based on which side of the plane it falls on.
+
+**2. Finding the Optimal Hyperplane: Maximum Margin**
+For a given dataset, multiple hyperplanes might be able to separate the classes. SVM seeks the single best one by using the **maximum margin principle**.
+
+*   **Margin:** The distance between the hyperplane and the nearest data points from either class. It acts as a "buffer zone."
+*   **Why a Maximum Margin?** A larger margin creates a more robust and stable classifier, making it less susceptible to errors caused by noise or slight variations in the data.
+*   The optimal hyperplane is the one that has the largest possible margin.
+
+**3. The Role of Support Vectors**
+*   **Definition:** The **support vectors** are the specific data points that lie exactly on the edges of the margin.
+*   **Importance:** These points are critical because they alone "support" or define the position and orientation of the maximum margin hyperplane. If any other data point were removed, the hyperplane would not change. This is what gives the method its name: **Support Vector** Machine.
+
+**4. Handling Non-Linear Data: The Kernel Trick**
+A key challenge is that most real-world data is not **linearly separable** (i.e., you cannot draw a single straight line/plane to separate the classes).
+*   **Conceptual Solution:** Project the data from its original, lower-dimensional space into a much higher-dimensional space where it *becomes* linearly separable.
+*   **The Problem:** This transformation can be computationally very expensive.
+*   **The "Kernel Trick":** SVM uses a clever mathematical shortcut. Instead of actually transforming the data, a **kernel function** can be applied to the data in its original space. This function calculates the dot products between data points *as if* they were in the higher-dimensional space. This provides the power of the high-dimensional transformation without the computational cost, making SVMs both powerful and efficient.
