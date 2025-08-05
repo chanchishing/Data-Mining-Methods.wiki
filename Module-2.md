@@ -333,6 +333,22 @@ This Bayesian Belief Network allows you to:
 
     `P(Rain, Sprinkler, Grass Wet) = P(Rain) * P(Sprinkler | Rain) * P(Grass Wet | Rain, Sprinkler)`
 
+    The above joint probability distribution for a Bayesian Belief Network (BBN) is based on the graph's structure, specifically its directed acyclic nature and the concept of conditional independence.
+
+    The general formula for the joint probability distribution over all variables $X_1, X_2, \ldots, X_n$ in a Bayesian Network is:
+
+    $P(X_1, X_2, \ldots, X_n) = \prod_{i=1}^{n} P(X_i | \text{Parents}(X_i))$ Where $\text{Parents}(X_i)$ denotes the set of parent nodes of $X_i$ in the network.
+
+    This factorization is valid because of a fundamental property of Bayesian Networks, often called the local Markov property or Markov condition: Each variable (node) in a Bayesian Network is conditionally independent of its non-descendants given its parents.
+
+    Let's break down how this simplifies the general chain rule of probability:
+
+    The general chain rule of probability for any set of variables, regardless of dependencies, states that:
+
+    $P(X_1, X_2, \ldots, X_n) = P(X_1) * P(X_2 | X_1) * P(X_3 | X_1, X_2) * \ldots * P(X_n | X_1, \ldots, X_{n-1})$
+
+
+
 2.  **Perform Inference (Probabilistic Reasoning):** This is the main power of BBNs. Such as :
     *   **Predict:** Given causes, predict effects (e.g., "If it rains, how likely is the grass wet?").
 
