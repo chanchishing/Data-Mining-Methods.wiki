@@ -559,6 +559,7 @@ There is no single metric is universally best. The choice of which metric to pri
 
 *   **Multi-Class Classification:** In scenarios with more than two classes, such as **activity recognition**, an exact match isn't the only measure of success. Misclassifying a user's activity as a very similar one might be a minor error, while misclassifying it as a completely different type of activity could be a major one. This suggests that errors can be weighted differently based on their severity.
 
+## Model Selection 
 
 ### ROC Curve (Receiver Operating Characteristic Curve)
 
@@ -581,4 +582,33 @@ There is no single metric is universally best. The choice of which metric to pri
 - **Comparing Models:**
   - Multiple models can be plotted on the same ROC graph.
   - The model with the curve closest to the top-left corner is considered better.
+
+
+### T-Test on Mean Error
+
+- **Purpose:**  
+  - The t-test is a statistical method used to determine if the difference in mean error between two models is **statistically significant** or just due to chance.
+
+  - After running **k-fold cross-validation** on two models, you have k error values for each model.  We want to know if one model is **significantly better** than the other, not just by random variation.
+
+- **Process:**
+  1. **Compute Mean Error:**  
+     - Calculate the average error and sample variance of error across all k folds for each model.
+  2. **Compute t-value:**  
+     - The t-value is calculated as the difference in mean errors divided by the square root of the variance (using pairwise comparison across the k folds).
+  3. **Degrees of Freedom (v):**  
+     - For k-fold cross-validation, degrees of freedom = k - 1 (e.g., for 10-fold, df = 9).
+  4. **Significance Level (α):**  
+     - Choose a significance level (e.g., 0.05, 0.01).
+     - For model comparison, typically a **two-sided test** is used (since we are testing difference).
+  5. **Critical Value:**  
+     - Use a t-table to find the critical t-value for your degrees of freedom and significance level
+  6. **Decision:**  
+     - If your computed t-value is **greater than the critical value**, you **reject the null hypothesis** (i.e., the two models’ errors are not from the same distribution).
+     - This means the difference in performance is **statistically significant**.
+
+- **Key Points:**
+  - The **null hypothesis** is that the error of both models’ is the same (no significant difference).
+  - **Rejecting the null hypothesis** means the error of the two model is statistically significantly different.
+  - The t-test helps ensure that observed differences are not just due to random chance in the data splits.
 
