@@ -368,50 +368,44 @@ This Bayesian Belief Network allows you to:
 
         $P(\text{Rain = T}) = 0.3$
 
-**Step 2: Calculate $P(\text{Grass Wet = T, Rain = T})$**
+        **Step 2: Calculate $P(\text{Grass Wet = T, Rain = T})$**
 
-To find this joint probability, we need to consider all possible states of the `Sprinkler` variable, since it's involved in the relationships with `Rain` and `Grass Wet`. We will sum over its states (True and False).
+        To find this joint probability, we need to consider all possible states of the `Sprinkler` variable, since it's involved in the relationships with `Rain` and `Grass Wet`. We will sum over its states (True and False).
 
-$P(\text{Grass Wet = T, Rain = T}) = P(\text{Grass Wet = T, Rain = T, Sprinkler = T}) + P(\text{Grass Wet = T, Rain = T, Sprinkler = F})$
+        $P(\text{Grass Wet = T, Rain = T}) = P(\text{Grass Wet = T, Rain = T, Sprinkler = T}) + P(\text{Grass Wet = T, Rain = T, Sprinkler = F})$
 
-Now, we use the joint probability factorization formula for the Bayesian Net:
-$P(R, S, G) = P(R) \cdot P(S | R) \cdot P(G | R, S)$
+        Now, we use the joint probability factorization formula for the Bayesian Net:
 
-**Part A: Calculate $P(\text{Grass Wet = T, Rain = T, Sprinkler = T})$**
+        $P(R, S, G) = P(R) \cdot P(S | R) \cdot P(G | R, S)$
 
-Using the factorization formula:
-$P(\text{G=T, R=T, S=T}) = P(\text{R=T}) \cdot P(\text{S=T} | \text{R=T}) \cdot P(\text{G=T} | \text{R=T, S=T})$
+        **Calculate $P(\text{Grass Wet = T, Rain = T, Sprinkler = T})$**
 
-Look up the values from your CPTs:
-*   $P(\text{R=T}) = 0.3$
-*   $P(\text{S=T} | \text{R=T}) = 0.1$ (from `Sprinkler` CPT, when Rain is True, Sprinkler is True)
-*   $P(\text{G=T} | \text{R=T, S=T}) = 0.99$ (from `Grass Wet` CPT, when Rain is True and Sprinkler is True, Grass Wet is True)
+        Using the factorization formula of our Bayes Net:
+        $P(\text{G=T, R=T, S=T}) = P(\text{R=T}) \cdot P(\text{S=T} | \text{R=T}) \cdot P(\text{G=T} | \text{R=T, S=T})$
 
-$P(\text{G=T, R=T, S=T}) = 0.3 \cdot 0.1 \cdot 0.99 = 0.0297$
+        Look up the values from the CPTs:
 
-**Part B: Calculate $P(\text{Grass Wet = T, Rain = T, Sprinkler = F})$**
+        $P(\text{G=T, R=T, S=T}) = 0.3 \cdot 0.1 \cdot 0.99 = 0.0297$
 
-Using the factorization formula:
-$P(\text{G=T, R=T, S=F}) = P(\text{R=T}) \cdot P(\text{S=F} | \text{R=T}) \cdot P(\text{G=T} | \text{R=T, S=F})$
+        **Calculate $P(\text{Grass Wet = T, Rain = T, Sprinkler = F})$**
 
-Look up the values from your CPTs:
-*   $P(\text{R=T}) = 0.3$
-*   $P(\text{S=F} | \text{R=T}) = 0.9$ (from `Sprinkler` CPT, when Rain is True, Sprinkler is False)
-*   $P(\text{G=T} | \text{R=T, S=F}) = 0.9$ (from `Grass Wet` CPT, when Rain is True and Sprinkler is False, Grass Wet is True)
+        Using the factorization formula of our Bay net:
+        $P(\text{G=T, R=T, S=F}) = P(\text{R=T}) \cdot P(\text{S=F} | \text{R=T}) \cdot P(\text{G=T} | \text{R=T, S=F})$
 
-$P(\text{G=T, R=T, S=F}) = 0.3 \cdot 0.9 \cdot 0.9 = 0.243$
+        Look up the values from the CPTs
 
-**Sum to get $P(\text{Grass Wet = T, Rain = T})$:**
-$P(\text{Grass Wet = T, Rain = T}) = 0.0297 + 0.243 = 0.2727$
+        $P(\text{G=T, R=T, S=F}) = 0.3 \cdot 0.9 \cdot 0.9 = 0.243$
 
----
+        **Sum to get $P(\text{Grass Wet = T, Rain = T})$:**
 
-**Step 3: Calculate the final conditional probability**
+        $P(\text{Grass Wet = T, Rain = T}) = P(\text{Grass Wet = T, Rain = T, Sprinkler = T}) + P(\text{Grass Wet = T, Rain = T, Sprinkler = F})$
 
-$P(\text{Grass Wet = T} | \text{Rain = T}) = \frac{P(\text{Grass Wet = T, Rain = T})}{P(\text{Rain = T})}$
-$P(\text{Grass Wet = T} | \text{Rain = T}) = \frac{0.2727}{0.3}$
-$P(\text{Grass Wet = T} | \text{Rain = T}) = 0.909$
+        $P(\text{Grass Wet = T, Rain = T}) = 0.0297 + 0.243 = 0.2727$
 
----
 
-Therefore, the probability that the grass is wet, given that it is raining, is **0.909** (or 90.9%).
+        **Step 3: Calculate the final conditional probability**
+
+        $P(\text{Grass Wet = T} | \text{Rain = T}) = \dfrac{P(\text{Grass Wet = T, Rain = T})}{P(\text{Rain = T})}$
+        $P(\text{Grass Wet = T} | \text{Rain = T}) = \dfrac{0.2727}{0.3}$
+        $P(\text{Grass Wet = T} | \text{Rain = T}) = 0.909$
+
