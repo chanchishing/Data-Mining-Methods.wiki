@@ -200,7 +200,7 @@ Example:
           └-->Grass Wet <---┘
 ```
 
-$P(Rain)$ Table
+$P(Rain)$ Conditional Probability Table (CPT)
 
 <table>
   <thead>
@@ -221,7 +221,7 @@ $P(Rain)$ Table
 </table>
 
 
-$P(Sprinkler|Rain)$ Table
+$P(Sprinkler|Rain)$ Conditional Probability Table (CPT)
 <table>
   <thead>
     <tr>
@@ -248,7 +248,7 @@ $P(Sprinkler|Rain)$ Table
 </table>
 
 
-$P(Grass|Sprinkler,Rain)$ Table
+$P(Grass|Sprinkler,Rain)$ Conditional Probability Table (CPT)
 <table>
   <thead>
     <tr>
@@ -290,5 +290,51 @@ $P(Grass|Sprinkler,Rain)$ Table
   </tbody>
 </table>
 
+The above Bayesian Belief Network (Bayes Net) and associated CPTs model the probabilistic relationships between three variables: **Rain**, **Sprinkler**, and **Grass Wet**. Each node represents a variable, and the arrows represent direct probabilistic dependencies. The tables associated with each node are Conditional Probability Tables (CPTs) that quantify these relationships.
 
+### 1. Nodes (Variables)
+
+*   **Rain:** A binary variable indicating whether it is raining (T for True, F for False).
+*   **Sprinkler:** A binary variable indicating whether the sprinkler is on (T for True, F for False).
+*   **Grass Wet:** A binary variable indicating whether the grass is wet (T for True, F for False).
+
+### 2. Edges (Dependencies)
+
+The arrows indicate "causal" or influential relationships. A node's probability depends on its "parent" nodes.
+
+*   **Rain → Sprinkler:** The probability of the sprinkler being on depends on whether it's raining. This suggests that the decision to turn on the sprinkler is influenced by the weather.
+*   **Rain → Grass Wet:** The probability of the grass being wet depends on whether it's raining. This is a direct physical effect.
+*   **Sprinkler → Grass Wet:** The probability of the grass being wet also depends on whether the sprinkler is on. This is another direct physical effect.
+
+Notice that "Grass Wet" has two parents ("Rain" and "Sprinkler"), meaning its state is influenced by both. "Rain" has no parents, indicating it's an independent or "root" cause in this specific model.
+
+### 3. Conditional Probability Tables (CPTs)
+
+These tables specify the probabilities of each variable, given the states of its parents.
+
+*   **P(Rain): Prior Probability of Rain**
+    *   *Interpretation:* This is the baseline probability of rain in this environment, without any other information.
+
+*   **P(Sprinkler | Rain): Conditional Probability of Sprinkler given Rain**
+    *   This table tells us the likelihood of the sprinkler being on or off, depending on whether it's raining.
+        *   *Interpretation:* People are unlikely to use the sprinkler when it's raining.
+        *   *Interpretation:* If it's not raining, the sprinkler is equally likely to be on or off.
+
+*   **P(Grass Wet | Rain, Sprinkler): Conditional Probability of Grass Wet given Rain and Sprinkler**
+    *   This table shows the likelihood of the grass being wet or dry, depending on the combined states of Rain and Sprinkler.
+        *   *Interpretation:* This last row implies that rain and sprinkler are the *only* causes for the grass to be wet that this model considers. If both are absent, the grass must be dry.
+
+### How to Use/Interpret the Network as a Whole
+
+This Bayesian Belief Network allows you to:
+
+1.  **Calculate Joint Probabilities:** You can compute the probability of any combination of events (e.g., P(Rain=T, Sprinkler=T, Grass Wet=T)) by multiplying the relevant CPT entries. The full joint probability distribution can be factored as:
+    `P(Rain, Sprinkler, Grass Wet) = P(Rain) * P(Sprinkler | Rain) * P(Grass Wet | Rain, Sprinkler)`
+
+2.  **Perform Inference (Probabilistic Reasoning):** This is the main power of BBNs. You can:
+    *   **Predict:** Given causes, predict effects (e.g., "If it rains, how likely is the grass wet?").
+    *   **Diagnose:** Given effects, infer causes (e.g., "If the grass is wet, what's the probability it rained?"). This often involves using Bayes' Theorem.
+    *   **Intercausal Reasoning (Explaining Away):** Observe how knowing one cause for an effect can change the probability of another cause (e.g., "If the grass is wet and I know the sprinkler is on, then the probability of rain goes down.").
+
+In summary, this Bayesian Belief Network provides a structured way to represent and reason about the uncertain relationships between rain, sprinkler usage, and the state of the grass.
 
