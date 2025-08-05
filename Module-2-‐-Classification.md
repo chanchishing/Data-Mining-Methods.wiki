@@ -589,7 +589,7 @@ There is no single metric is universally best. The choice of which metric to pri
 - **Purpose:**  
   - The t-test is a statistical method used to determine if the difference in mean error between two models is **statistically significant** or just due to chance.
 
-  - After running **k-fold cross-validation** on two models, you have k error values for each model.  We want to know if one model is **significantly better** than the other, not just by random variation.
+  - After running **k-fold cross-validation** on two models, you have k error values for each model.  We want to know if one model is **significantly different/better** than the other, not just by random variation in splitting the folds.
 
 - **Process:**
   1. **Compute Mean Error:**  
