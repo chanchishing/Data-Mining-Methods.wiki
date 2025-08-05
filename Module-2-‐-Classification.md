@@ -477,3 +477,20 @@ CNNs are a specialized type of DNN highly effective for image and computer visio
 *   **Regularization:** Techniques to prevent overfitting and improve model generalization.
 *   **Activation Functions:** Developing more effective functions for neuron activation.
 *   **Attention Mechanisms:** Allowing the model to focus on the most relevant parts of the input data, mimicking human attention.
+
+
+## Ensemble Methods ##
+
+Ensemble methods are an approach that sits on top of individual classification models. Instead of relying on a single model, the core idea is to build multiple models and combine their predictions to make a more robust classification decision. This leverages the "joint wisdom" of multiple models, similar to how a patient might consult several doctors to get a more reliable diagnosis.
+
+There are two main categories of ensembling discussed:
+
+1.  **Bagging (Bootstrap Aggregating)**:
+    *   **Core Principle**: This method treats all models as equally important, giving them equal weight in the final decision.
+    *   **Process**: Multiple models are created by training each one on a different random sample (with replacement) of the original training data.
+    *   **Decision Making**: The final classification is typically determined by a simple **majority vote**. For instance, if five models are built and four classify an object as "Class A," that becomes the final decision.
+
+2.  **Boosting**:
+    *   **Core Principle**: This method assigns different weights to the models based on their performance, rather than treating them equally.
+    *   **Process**: Boosting builds models sequentially. It focuses on the data points that were misclassified by previous models by giving these "harder" cases a higher weight. This forces the next model in the sequence to pay more attention to correcting these specific errors.
+    *   **Decision Making**: The final prediction is a weighted vote. Models with lower error rates are given more influence in the final decision, analogous to trusting the opinion of a more experienced medical specialist more than others.
