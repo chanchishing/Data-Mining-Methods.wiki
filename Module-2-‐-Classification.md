@@ -524,20 +524,20 @@ Once a model is trained, its performance on the test set is typically measured u
   <tr>
     <th rowspan="2" scope="rowgroup" class="main-header" style="vertical-align: middle;">Actual Class</th>
     <th scope="row">Yes</th>
-    <td>TP</td>
-    <td>FN</td>
+    <td>TP<br>&nbsp;</td>
+    <td>FN<br>Type II Error</td>
   </tr>
   <tr>
     <th scope="row">No</th>
-    <td>FP</td>
-    <td>TN</td>
+    <td>FP<br>Type I Error</td>
+    <td>TN<br>&nbsp;</td>
   </tr>
 </table>
 
 *   **True Positive (TP):** Correctly predicted as "yes."
 *   **True Negative (TN):** Correctly predicted as "no."
-*   **False Positive (FP):** Incorrectly predicted as "yes" (a "false alarm").
-*   **False Negative (FN):** Incorrectly predicted as "no" (a "miss").
+*   **False Positive (FP):** Incorrectly predicted as "yes" (a "false alarm", Type I error).
+*   **False Negative (FN):** Incorrectly predicted as "no" (a "miss", Type II error).
 
 From this matrix, several key performance metrics are calculated:
 
