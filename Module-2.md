@@ -290,7 +290,7 @@ $P(Grass|Sprinkler,Rain)$ Conditional Probability Table (CPT)
   </tbody>
 </table>
 
-The above Bayesian Belief Network (Bayes Net) and associated CPTs model the probabilistic relationships between three variables: **Rain**, **Sprinkler**, and **Grass Wet**. Each node represents a variable, and the arrows represent direct probabilistic dependencies. The tables associated with each node are Conditional Probability Tables (CPTs) that quantify these relationships.
+The above Bayesian Belief Network (Bayes Net) and associated CPTs model the probabilistic relationships between three variables: **Rain**, **Sprinkler**, and **Grass Wet**. Each node represents a variable, and the arrows represent direct probabilistic dependencies. The  Conditional Probability Tables (CPTs) of each node quantify these relationships.
 
 ### 1. Nodes (Variables)
 
