@@ -432,3 +432,48 @@ A key challenge is that most real-world data is not **linearly separable** (i.e.
 *   **Conceptual Solution:** Project the data from its original, lower-dimensional space into a much higher-dimensional space where it *becomes* linearly separable.
 *   **The Problem:** This transformation can be computationally very expensive.
 *   **The "Kernel Trick":** SVM uses a clever mathematical shortcut. Instead of actually transforming the data, a **kernel function** can be applied to the data in its original space. This function calculates the dot products between data points *as if* they were in the higher-dimensional space. This provides the power of the high-dimensional transformation without the computational cost, making SVMs both powerful and efficient.
+
+
+
+## Neural Networks ##
+
+A Neural Network is a machine learning model inspired by the structure of the human brain. It is composed of interconnected layers of "neurons" or units.
+
+*   **Structure:**
+    *   **Input Layer:** Receives the initial data (observed values).
+    *   **Hidden Layers:** One or more layers that perform transformations on the data. The number of layers and units per layer defines the network's architecture.
+    *   **Output Layer:** Produces the final result, such as a classification label.
+
+*   **Connections:** Units between layers are connected by weighted links. These weights are adjusted during training to improve the model's accuracy.
+
+### **How Neural Networks Learn**
+
+The learning process involves two main phases:
+
+1.  **Feed-Forward:** Input data is passed forward through the network, from the input layer to the output layer. At each neuron, a weighted sum of inputs from the previous layer is calculated and passed through an **activation function**. This function determines the neuron's output, which is then fed to the next layer.
+
+2.  **Backpropagation:** After the feed-forward pass, the network's output is compared to the correct label from the training data to calculate an error. This error is then propagated backward through the network, from output to input. As the error moves backward, the weights of the connections are adjusted to minimize the error. This iterative process "tunes" the network to make correct predictions.
+
+### **The Rise of Deep Neural Networks (DNNs)**
+
+DNNs are neural networks with many hidden layers (i.e., they are "deep"). Their recent explosion in popularity and success is attributed to three key factors:
+
+1.  **Data:** The availability of massive datasets for training.
+2.  **Computation:** Advances in computing power (e.g., GPUs) that can handle the complexity of deep models.
+3.  **Models:** Algorithmic improvements and new, more effective network architectures.
+
+### **Example: Convolutional Neural Networks (CNN)**
+
+CNNs are a specialized type of DNN highly effective for image and computer vision tasks.
+
+*   **Key Operations:**
+    *   **Convolution:** Applying a filter (or window) across an image to extract specific features (e.g., edges, textures).
+    *   **Pooling:** Down-sampling or aggregating feature information to reduce complexity and focus on the most important signals (e.g., **max pooling** takes the maximum value from a region).
+
+*   **Typical Structure:** CNNs often alternate between convolution and pooling layers before feeding the result into a fully connected layer for final classification.
+
+### **Active Areas of Research**
+
+*   **Regularization:** Techniques to prevent overfitting and improve model generalization.
+*   **Activation Functions:** Developing more effective functions for neuron activation.
+*   **Attention Mechanisms:** Allowing the model to focus on the most relevant parts of the input data, mimicking human attention.
