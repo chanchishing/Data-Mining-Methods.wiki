@@ -541,16 +541,20 @@ Once a model is trained, its performance on the test set is typically measured u
 
 From this matrix, several key performance metrics are calculated:
 
-*   **Sensitivity (Recall):** The proportion of actual positives that were correctly identified: $Sensivity=\dfrac{TP} {Actual Postive}$.
-*   **Specificity:** The proportion of actual negatives that were correctly identified: `TN / (TN + FP)`.
-*   **Accuracy:** The overall proportion of correct predictions: $Accuracy=\dfrac{(TP + TN)} {Total}$.
-*   **Precision:** The proportion of predicted positives that were actually correct: `TP / (TP + FP)`.
+*   **Sensitivity (Recall):** The proportion of actual positives that were correctly identified: $Sensivity=\dfrac{TP} {Actual\ Positive}$.
+
+*   **Specificity:** The proportion of actual negatives that were correctly identified: $Specificity=\dfrac{TN} {Actual\ Negative}$.
+
+*   **Accuracy:** The overall proportion of correct predictions: $Accuracy=\dfrac{(TP + TN)} {All\ Cases}$.
+
+*   **Precision:** The proportion of predicted positives that were actually correct: $Precision=\dfrac{TP} {TP + NP}$.
 
 
 
 ### **Context is Crucial: Beyond Simple Accuracy**
 
-The lecture emphasizes that no single metric is universally best. The choice of which metric to prioritize depends heavily on the specific application:
+There is no single metric is universally best. The choice of which metric to prioritize depends heavily on the specific application:
 
 *   **Cost of Errors:** In many real-world scenarios, the consequences of a false positive and a false negative are vastly different. In **fraud detection**, a false negative (missing a fraudulent transaction) is often far more costly than a false positive (flagging a legitimate transaction, which is an inconvenience). A model with higher sensitivity might be preferred even if its precision is lower.
+
 *   **Multi-Class Classification:** In scenarios with more than two classes, such as **activity recognition**, an exact match isn't the only measure of success. Misclassifying a user's activity as a very similar one might be a minor error, while misclassifying it as a completely different type of activity could be a major one. This suggests that errors can be weighted differently based on their severity.
