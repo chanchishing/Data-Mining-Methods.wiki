@@ -186,3 +186,21 @@ Where
 - $\text{Class}_k$: The $k$-th class label.
 
 - $N_i$: The total number of possible distinct values that the feature $X_i$ can take.
+
+
+## Bayesian Belief Network (Bayes Net) ##
+
+Example:
+
+```
+         Rain----------->Sprinkler
+          |                 |               
+          |                 |               
+          |                 | 
+          └-->Grass Wet <---┘
+```
+
+|   a | b|
+|-----|--|
+| 1   |2 |
+
