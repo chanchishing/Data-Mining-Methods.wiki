@@ -558,3 +558,32 @@ There is no single metric is universally best. The choice of which metric to pri
 *   **Cost of Errors:** In many real-world scenarios, the consequences of a false positive and a false negative are vastly different. In **fraud detection**, a false negative (missing a fraudulent transaction) is often far more costly than a false positive (flagging a legitimate transaction, which is an inconvenience). A model with higher sensitivity might be preferred even if its precision is lower.
 
 *   **Multi-Class Classification:** In scenarios with more than two classes, such as **activity recognition**, an exact match isn't the only measure of success. Misclassifying a user's activity as a very similar one might be a minor error, while misclassifying it as a completely different type of activity could be a major one. This suggests that errors can be weighted differently based on their severity.
+
+
+Certainly! Here are **extracted notes on the ROC curve** from the lecture transcript you provided:
+
+---
+## Model Evaluation ##
+
+### ROC Curve (Receiver Operating Characteristic Curve)
+
+  The ROC curve is a visual tool used to compare models, especially in binary classification tasks.  It provides an **easy visual way to compare models** and select the one with better performance, especially in terms of balancing true positives and false positives.
+
+- **Axes:**
+  - **X-axis:** False Positive Rate (FPR)  
+    - $\dfrac{FP}{Actual Negative}$
+
+  - **Y-axis:** True Positive Rate (TPR)  
+    - $\dfrac{TP}{Actual Postitive}$
+
+- **Interpretation:**
+  - A good model should have a **low false positive rate** (move towards the left on the X-axis) and a **high true positive rate** (move upwards on the Y-axis).
+  - The **ideal ROC curve** goes straight up the Y-axis (TPR = 1, FPR = 0) and then across the top, representing perfect classification (no false positives, all true positives).
+  - **Random Classifier:**  
+    - Represented by the diagonal line from (0,0) to (1,1).  
+    - If a model’s ROC curve is close to this line, it is no better than random guessing.
+
+- **Comparing Models:**
+  - Multiple models can be plotted on the same ROC graph.
+  - The model with the curve closest to the top-left corner is considered better.
+
