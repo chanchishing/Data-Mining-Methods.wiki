@@ -560,9 +560,6 @@ There is no single metric is universally best. The choice of which metric to pri
 *   **Multi-Class Classification:** In scenarios with more than two classes, such as **activity recognition**, an exact match isn't the only measure of success. Misclassifying a user's activity as a very similar one might be a minor error, while misclassifying it as a completely different type of activity could be a major one. This suggests that errors can be weighted differently based on their severity.
 
 
-Certainly! Here are **extracted notes on the ROC curve** from the lecture transcript you provided:
-
----
 ## Model Evaluation ##
 
 ### ROC Curve (Receiver Operating Characteristic Curve)
@@ -571,10 +568,10 @@ Certainly! Here are **extracted notes on the ROC curve** from the lecture transc
 
 - **Axes:**
   - **X-axis:** False Positive Rate (FPR)  
-    - $\dfrac{FP}{Actual Negative}$
+    - $False\ Positive\ Rate=\dfrac{FP}{Actual Negative}$
 
   - **Y-axis:** True Positive Rate (TPR)  
-    - $\dfrac{TP}{Actual Postitive}$
+    - $True\ Positive\ Rate=\dfrac{TP}{Actual Postitive}$
 
 - **Interpretation:**
   - A good model should have a **low false positive rate** (move towards the left on the X-axis) and a **high true positive rate** (move upwards on the Y-axis).
