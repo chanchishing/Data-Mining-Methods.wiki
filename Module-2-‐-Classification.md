@@ -494,3 +494,63 @@ There are two main categories of ensembling discussed:
     *   **Core Principle**: This method assigns different weights to the models based on their performance, rather than treating them equally.
     *   **Process**: Boosting builds models sequentially. It focuses on the data points that were misclassified by previous models by giving these "harder" cases a higher weight. This forces the next model in the sequence to pay more attention to correcting these specific errors.
     *   **Decision Making**: The final prediction is a weighted vote. Models with lower error rates are given more influence in the final decision, analogous to trusting the opinion of a more experienced medical specialist more than others.
+
+
+## Model Evaluation ##
+
+Model evaluation is crucial for comparing the performance of different classification methods and selecting the most appropriate one for a given scenario. The fundamental principle is the **hold-out method**, where a portion of the dataset is kept separate for testing the model, ensuring the evaluation is done on data the model has not seen during training.
+
+### **Data Splitting Techniques**
+
+To create separate training and testing sets, several techniques are used:
+
+1.  **Simple Split (Hold-out):** The dataset is divided into a fixed ratio, such as 80% for training and 20% for testing.
+2.  **k-Fold Cross-Validation:** The dataset is partitioned into *k* equal-sized subsets (folds). The process is run *k* times, with each run using one fold for testing and the remaining *k-1* folds for training. This provides a more robust evaluation by using the entire dataset for both training and testing across the different runs.
+3.  **Bootstrapping:** This involves sampling the dataset *n* times (where *n* is the number of objects) *with replacement*. This process typically results in a training set containing about 63.2% of the original objects, with the remaining unselected objects forming the test set.
+
+### **Evaluation Metrics and the Confusion Matrix**
+
+Once a model is trained, its performance on the test set is typically measured using a **confusion matrix**. For a binary classification problem (e.g., "yes" or "no"), the matrix compares the actual class labels to the model's predicted labels, resulting in four outcomes:
+
+<table class="confusion-matrix">
+  <tr>
+    <td rowspan="2" colspan="2" class="empty-cell"></td>
+    <th colspan="2" scope="colgroup" class="main-header">Predicted Class</th>
+  </tr>
+  <tr>
+    <th scope="col">Yes</th>
+    <th scope="col">No</th>
+  </tr>
+  <tr>
+    <th rowspan="2" scope="rowgroup" class="main-header" style="vertical-align: middle;">Actual Class</th>
+    <th scope="row">Yes</th>
+    <td>TP</td>
+    <td>FN</td>
+  </tr>
+  <tr>
+    <th scope="row">No</th>
+    <td>FP</td>
+    <td>TN</td>
+  </tr>
+</table>
+
+*   **True Positive (TP):** Correctly predicted as "yes."
+*   **True Negative (TN):** Correctly predicted as "no."
+*   **False Positive (FP):** Incorrectly predicted as "yes" (a "false alarm").
+*   **False Negative (FN):** Incorrectly predicted as "no" (a "miss").
+
+From this matrix, several key performance metrics are calculated:
+
+*   **Sensitivity (Recall):** The proportion of actual positives that were correctly identified: $Sensivity=\dfrac{TP} {Actual Postive}$.
+*   **Specificity:** The proportion of actual negatives that were correctly identified: `TN / (TN + FP)`.
+*   **Accuracy:** The overall proportion of correct predictions: $Accuracy=\dfrac{(TP + TN)} {Total}$.
+*   **Precision:** The proportion of predicted positives that were actually correct: `TP / (TP + FP)`.
+
+
+
+### **Context is Crucial: Beyond Simple Accuracy**
+
+The lecture emphasizes that no single metric is universally best. The choice of which metric to prioritize depends heavily on the specific application:
+
+*   **Cost of Errors:** In many real-world scenarios, the consequences of a false positive and a false negative are vastly different. In **fraud detection**, a false negative (missing a fraudulent transaction) is often far more costly than a false positive (flagging a legitimate transaction, which is an inconvenience). A model with higher sensitivity might be preferred even if its precision is lower.
+*   **Multi-Class Classification:** In scenarios with more than two classes, such as **activity recognition**, an exact match isn't the only measure of success. Misclassifying a user's activity as a very similar one might be a minor error, while misclassifying it as a completely different type of activity could be a major one. This suggests that errors can be weighted differently based on their severity.
