@@ -352,5 +352,4 @@ This Bayesian Belief Network allows you to:
 2.  **Perform Inference (Probabilistic Reasoning):** This is the main power of BBNs. Such as :
     *   **Predict:** Given causes, predict effects (e.g., "If it rains, how likely is the grass wet?").
 
-In summary, this Bayesian Belief Network provides a structured way to represent and reason about the uncertain relationships between rain, sprinkler usage, and the state of the grass.
 
