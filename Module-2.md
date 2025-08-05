@@ -200,7 +200,7 @@ Example:
           └-->Grass Wet <---┘
 ```
 
-Rain
+$P(Rain)$ Table
 
 <table>
   <thead>
@@ -219,4 +219,76 @@ Rain
     </tr>
   </tbody>
 </table>
+
+
+$P(Sprinkler|Rain)$ Table
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" style="border: 1px solid black; padding: 8px; text-align: center;">Rain</th>
+      <th colspan="2" style="border: 1px solid black; padding: 8px; text-align: center;">Sprinkler</th>
+    </tr>
+    <tr>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">T</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">F</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">T</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.1</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.9</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">F</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.5</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.5</td>
+    </tr>
+  </tbody>
+</table>
+
+
+$P(Grass|Sprinkler,Rain)$ Table
+<table>
+  <thead>
+    <tr>
+      <th colspan="2" style="border: 1px solid black; padding: 8px; text-align: center;"></th>
+      <th colspan="2" style="border: 1px solid black; padding: 8px; text-align: center;">Grass Wet</th>
+    </tr>
+    <tr>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Rain</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">Sprinkler</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">T</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">F</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">T</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">T</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.99</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.01</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">T</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">F</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.9</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">F</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">T</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.8</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.2</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">F</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">F</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.0</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">1.0</td>
+    </tr>
+  </tbody>
+</table>
+
+
 
