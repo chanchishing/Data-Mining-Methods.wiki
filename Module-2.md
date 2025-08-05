@@ -300,7 +300,7 @@ The above Bayesian Belief Network (Bayes Net) and associated CPTs model the prob
 
 ### 2. Edges (Dependencies)
 
-The arrows indicate "causal" or influential relationships. A node's probability depends on its "parent" nodes.
+The arrows indicate "causal" or influential relationships. A node's probability depends on its "parent" nodes.  The Nodes and the Edges in a Bayesian Belief Network formed a directed acyclic graph (DAG).
 
 *   **Rain → Sprinkler:** The probability of the sprinkler being on depends on whether it's raining. This suggests that the decision to turn on the sprinkler is influenced by the weather.
 *   **Rain → Grass Wet:** The probability of the grass being wet depends on whether it's raining. This is a direct physical effect.
