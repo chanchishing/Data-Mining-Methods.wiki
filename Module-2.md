@@ -200,7 +200,23 @@ Example:
           └-->Grass Wet <---┘
 ```
 
-|   a | b|
-|-----|--|
-| 1   |2 |
+Rain
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2" style="border: 1px solid black; padding: 8px; text-align: center;">Rain</th>
+    </tr>
+    <tr>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">T</th>
+      <th style="border: 1px solid black; padding: 8px; text-align: center;">F</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.3</td>
+      <td style="border: 1px solid black; padding: 8px; text-align: center;">0.7</td>
+    </tr>
+  </tbody>
+</table>
 
