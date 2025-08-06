@@ -1,4 +1,4 @@
-## Partitioning Methods for Clustering**
+## Partitioning Methods for Clustering
 
 ### **1. High-Level Concept: Partitioning**
 
@@ -34,11 +34,10 @@ K-Means is a simple, iterative process.
     -   **$K$:** number of clusters
     -   **$t$:** number of iterations
 
----
 
 ### **4. Important Considerations & Limitations of K-Means**
 
-*   **Cons & Things to Watch Out For:**
+-   **Cons & Things to Watch Out For:**
     1.  **Must Specify K:** You need to know the number of clusters in advance.
         -   *Workaround:* Try different values for K and use an evaluation metric (e.g., silhouette coefficient) to determine the best K.
     2.  **Requires a Definable Centroid (Mean):**
