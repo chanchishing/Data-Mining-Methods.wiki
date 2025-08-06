@@ -131,3 +131,31 @@ b.  **Divisive (Top-Down / Splitting):**
 -   **Irreversibility of Decisions:**
     -   Once a merge or split is made at one level of the hierarchy, it **cannot be undone** in a later step.
     -   This is a major difference from partitioning methods (like K-Means) which can "reshuffle" objects between clusters in every iteration. Hierarchical clustering lacks this "global" re-evaluation.
+
+
+
+## Grid-Based Clustering
+
+### **1. High-Level Concept**
+
+-   Instead of working with the data objects directly, this method first imposes a **grid structure** onto the data space.
+-   The core idea is to quantize the object space into a finite number of cells and then perform clustering operations on the cells, not the individual objects.
+
+### **2. The Core Process**
+
+1.  **Define a Grid Structure:** The data space is partitioned into a multi-resolution grid of cells. This is typically done by creating horizontal and vertical splits. This can be done recursively to create finer and finer grids (e.g., a 2x2 grid, then a 4x4, etc.).
+2.  **Assign Objects to Grid Cells:** Each data object is placed into its corresponding grid cell.
+3.  **Calculate Cell Density:** The algorithm counts the number of objects that fall into each cell.
+4.  **Form Clusters:** Clusters are identified by grouping together **adjacent, dense grid cells**. A dense cell is one that contains more than a certain threshold of objects. A cluster can be a single dense cell or a collection of connected dense cells.
+
+### **3. Key Advantages & Features**
+
+-   **Fast Processing Speed:** The complexity of the algorithm depends on the **number of grid cells**, not the number of data objects. This makes it extremely efficient and scalable for very large datasets.
+-   **Easily Parallelizable:** Since each grid cell can be processed independently, the workload is very easy to distribute across multiple processors, further speeding up computation.
+-   **Supports Incremental Updates:** It is well-suited for dynamic data. When a new object arrives, you only need to update the statistical information (e.g., the object count) of the single cell it falls into, rather than re-computing everything from scratch.
+
+#### **4. Limitations & Considerations**
+
+-  **Inflexible Cluster Shapes (Axis-Aligned Boundaries):** Because clusters are formed from grid cells, their boundaries are always aligned with the grid's axes (horizontal and vertical lines). This makes it unable to find clusters with natural, diagonal, or arbitrarily curved shapes.
+-   **Performance Depends on Grid Resolution:** The effectiveness of the method is highly dependent on the size and granularity of the grid, which can be challenging to set correctly.
+-   **Curse of Dimensionality:** As the number of dimensions increases, the number of grid cells grows exponentially, which can make this method impractical for high-dimensional data.
