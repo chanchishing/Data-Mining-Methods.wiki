@@ -80,3 +80,54 @@ Of course. Here is a summary of the K-Medoids method as described in the lecture
 
 -   To improve K-Medoids' efficiency, heuristic approaches can be used:
     -   **Randomized Sampling:** Instead of checking every object in a cluster to find the new medoid, the search can be limited to a smaller, random sample of objects, significantly speeding up the process while still providing good results.
+
+
+
+
+## Hierarchical Clustering Methods
+
+### **1. High-Level Concept**
+
+-   Instead of creating a single, flat partition of objects (like K-Means), hierarchical clustering creates a **multi-level hierarchy of clusters**.
+-   This structure is visualized using a tree-like diagram called a **dendrogram**.
+
+### **2. The Dendrogram**
+
+-   A dendrogram illustrates how objects are progressively merged (or split) at different levels.
+-   **X-axis:** Typically represents the individual objects.
+-   **Y-axis:** Represents the distance or dissimilarity.
+    -   Moving **up** the dendrogram means merging clusters that are farther apart (larger distance).
+    -   Moving **down** the dendrogram means observing clusters that are closer together (smaller distance).
+
+### **3. Two Main Approaches**
+
+a.  **Agglomerative (Bottom-Up / Merging):**
+    -   **Start:** Each object begins in its own cluster.
+    -   **Process:** In each step, the two **closest** clusters are identified and merged.
+    -   **End:** The process repeats until all objects are in a single, large cluster.
+
+b.  **Divisive (Top-Down / Splitting):**
+    -   **Start:** All objects begin in a single, large cluster.
+    -   **Process:** In each step, a cluster is split into smaller sub-clusters based on which objects are farthest apart.
+    -   **End:** The process repeats until each object is in its own individual cluster.
+
+#### **4. Key Advantages & Features**
+
+-   **No Need to Pre-specify K:** The algorithm builds the entire hierarchy. The user can then look at the dendrogram and decide which level (and thus, which number of clusters) is most appropriate for their needs.
+-   **Useful for Multi-Level Problems:** Excellent for applications where data has a natural hierarchy, such as:
+    -   Customer demographics (e.g., country -> state -> city).
+    -   Product taxonomies (e.g., electronics -> computers -> laptops).
+-   Allows for exploring clusters at different levels of **granularity**.
+
+#### **5. Important Considerations & Limitations**
+
+-   **Defining Cluster Distance is Critical:** The decision to merge or split depends entirely on how the distance between two clusters is defined. Common methods include:
+    -   The distance between cluster **centroids**.
+    -   The **minimal distance** between any two objects in the two clusters (single-link).
+    -   The **maximum distance** between any two objects in the two clusters (complete-link).
+    -   The **average distance** between all pairs of objects.
+    -   The choice of distance measure significantly impacts the final clustering structure.
+
+-   **Irreversibility of Decisions:**
+    -   Once a merge or split is made at one level of the hierarchy, it **cannot be undone** in a later step.
+    -   This is a major difference from partitioning methods (like K-Means) which can "reshuffle" objects between clusters in every iteration. Hierarchical clustering lacks this "global" re-evaluation.
