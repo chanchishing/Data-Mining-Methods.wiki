@@ -239,7 +239,7 @@ The goal is to discover these hidden probabilistic models from the observed data
 
 $P(D|C) = \prod_{i=1}^{n} P(o_i|C) = \prod_{i=1}^{n} \sum_{j=1}^{k} \omega_j f_j(o_i)$
 
-- **$D$**: Represents your entire dataset, which is a collection of all your objects. $D = {o_1, o_2, o_3, ..., o_n}$.
+- **$D$**: Represents your entire dataset, which is a collection of all your objects. $D = \\{o_1, o_2, o_3, ..., o_n\\}$.
 
 - **$n$**: Is the total number of objects in your dataset.
 
