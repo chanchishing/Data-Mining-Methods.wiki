@@ -203,25 +203,30 @@ b.  **Divisive (Top-Down / Splitting):**
 
 ## Probabilistic Clustering
 
-1. Limitations of Previous Methods: The "Single Cluster" Notion
+### 1. Limitations of Previous Methods: The "Single Cluster" Notion
 
 A key characteristic of the previously discussed methods is that they perform hard assignments.
 This means each object belongs to exactly one cluster. The membership is binary: a data point is either in the cluster or it is not.
 However, in many real-world scenarios, boundaries between clusters are not clear-cut. This "fuzziness" is not captured by hard assignments.
 
-2. Probabilistic Clustering
+### 2. Probabilistic Clustering
 
 Instead of assigning an object completely to one cluster, this **Probabilistic Clustering** approach uses a probabilistic measure.
 Each object has a certain probability of belonging to every cluster. This is also known as soft assignment or partial membership.
 Example: For a data point x and K=3 clusters, the membership might be:
+
 Probability of belonging to Cluster 1: 0.5 (50%)
+
 Probability of belonging to Cluster 2: 0.3 (30%)
+
 Probability of belonging to Cluster 3: 0.2 (20%)
+
 The sum of probabilities for any given object across all clusters must equal 1.0.
 
-3. Mixture Models: The Underlying Concept
+### 3. Mixture Models: The Underlying Concept ###
 
 Probabilistic clustering assumes that the observed data is generated from a set of hidden categories or models (the clusters).
 Each cluster is represented by a specific probability distribution.  The entire dataset is viewed as being generated from a mixture of these multiple underlying models.
+
 Analogy: Different groups of customers (the hidden clusters/models) exhibit different purchasing behaviors. While customers in one group are more likely to buy certain items, there is still some probability that they might buy items typically associated with another group.
 The goal is to discover these hidden probabilistic models from the observed data.
