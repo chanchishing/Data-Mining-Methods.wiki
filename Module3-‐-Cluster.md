@@ -239,3 +239,13 @@ The goal is to discover these hidden probabilistic models from the observed data
 
 $P(D|C) = \prod_{i=1}^{n} P(o_i|C) = \prod_{i=1}^{n} \sum_{j=1}^{k} \omega_j f_j(o_i)$
 
+- **$D$**: Represents your entire dataset, which is a collection of all your objects. $D = {o_1, o_2, o_3, ..., o_n}$.
+
+- **$n$**: Is the total number of objects in your dataset.
+
+- **$i$**: Is an index that counts from 1 to n referring to each object in $D$.
+
+
+- **$P(D|C)$**: The probability of observing the entire dataset $D$, given our set of cluster models $C$.  This is the value we want to maximize. We want to find the $C$ that makes this value as high as possible.
+
+- **$\prod_{i=1}^{n} P(o_i|C)$**: $P(o_i|C)$ is the probability of observing a single object $o_i$, given the set of models $C$.  This part of the equation says that the total probability of the entire dataset is the product of the individual probabilities of each object. This relies on the assumption that each data point $o_i$ is generated independently.
