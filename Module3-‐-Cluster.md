@@ -281,6 +281,28 @@ $\sigma_j$: The standard deviation of the $j$-th cluster.
 
 $\Theta$ (Capital Theta, no subscript): This represents ALL the parameters of the ENTIRE model. It's a collection of the parameters for every cluster: 
 
-$\Theta = \{\mu_1, \sigma_1, \omega_1, \mu_2, \sigma_2, \omega_2, ..., \mu_k, \sigma_k, \omega_k\}$. (Note: The mixing weights $\omega$ are used implicitly in the E-step formula here).
+$\Theta = \\{\mu_1, \sigma_1, \omega_1, \mu_2, \sigma_2, \omega_2, ..., \mu_k, \sigma_k, \omega_k\\}$. (Note: The mixing weights $\omega$ are used implicitly in the E-step formula here).
 
 $\Theta_j$ (Capital Theta, with subscript j): This represents the parameters for a SINGLE cluster $j$. So, $\Theta_j = \{\mu_j, \sigma_j\}$.
+
+$P(\Theta_j | o_i, \Theta) = \frac{P(o_i | \Theta_j)}{\sum_{l=1}^{k} P(o_i | \Theta_l)}$
+
+Left Side $P(\Theta_j | o_i, \Theta)$: This is what we want to calculate. In plain English, it means:
+
+
+E-Step: The Expectation Step
+
+"What is the probability that data point $o_i$ belongs to cluster $j$?"
+This probability is often called the "responsibility" or "soft assignment" of cluster $j$ for point $o_i$.
+
+Right Side (The Calculation): This is a form of Bayes' theorem.
+
+Numerator $P(o_i | \Theta_j)$: This is the likelihood. "Assuming point $o_i$ came from cluster $j$, how probable is it?" You calculate this using the Gaussian probability density function (PDF) with the mean $\mu_j$ and standard deviation $\sigma_j$ of that cluster.
+Denominator $\sum_{l=1}^{k} P(o_i | \Theta_l)$: This is the total evidence. It's the sum of the likelihoods over all possible clusters ($l=1$ to $k$). It acts as a normalization constant, ensuring that the responsibilities for a single point $o_i$ across all clusters sum up to 1.
+In summary, the E-step calculates a probability for every point-cluster pair. For example, for point $o_5$, it might calculate:
+
+Prob. it belongs to Cluster 1 = 0.8
+
+Prob. it belongs to Cluster 2 = 0.15
+
+Prob. it belongs to Cluster 3 = 0.05
