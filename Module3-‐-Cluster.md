@@ -264,6 +264,18 @@ $P(D|C) = \prod_{i=1}^{n} P(o_i|C) = \prod_{i=1}^{n} \sum_{j=1}^{k} \omega_j f_j
   $f_j(o_i)$: This is the probability density function (PDF) for the j-th cluster model. It calculates the probability (or more accurately, the likelihood density) of observing the specific object $o_i$ if it came from cluster $j$. For a Gaussian Mixture Model (GMM), $f_j$ would be the (multi-variate) Gaussian distribution PDF for the j-th cluster $c_j$.  For each $f_j$ it has its own set of disribution parameters i.e. means (vector) and variance (covariance matrix).  The Gaussian Distribution is typically multi-variate because we usually have multiple attributes (e.g. Age, Income group, Education Level, etc) to determine cluster membership in mining data.
 
 
+### 5. EM algorithm ###
+
+The EM algorithm is an iterative loop:
+
+1. Initialize: Start with a random guess for the parameters ($\mu_j$ and $\sigma_j$ for all $k$ clusters).
+
+2. E-Step: Use the current parameters to calculate the responsibilities (how likely each point is to belong to each cluster).
+
+3. M-Step: Use these responsibilities as weights to calculate new, better parameters (new means and new standard deviations).
+Repeat: Go back to step 2 with the new parameters. 
+
+4. Keep repeating the E and M steps until the parameters stop changing significantly (the algorithm has converged).
 
 Let's create a glossary for the symbols on this slide first.
 
