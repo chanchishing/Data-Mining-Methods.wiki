@@ -267,7 +267,7 @@ $P(D|C) = \prod_{i=1}^{n} P(o_i|C) = \prod_{i=1}^{n} \sum_{j=1}^{k} \omega_j f_j
 
 Let's create a glossary for the symbols on this slide first.
 
-$o_i$: The $i$-th data point (a single number).
+
 
 $n$: The total number of data points.
 
@@ -279,24 +279,26 @@ $\mu_j$: The mean of the $j$-th cluster.
 
 $\sigma_j$: The standard deviation of the $j$-th cluster.
 
-$\Theta$ (Capital Theta, no subscript): This represents ALL the parameters of the ENTIRE model. It's a collection of the parameters for every cluster: 
-
-$\Theta = \\{\mu_1, \sigma_1, \omega_1, \mu_2, \sigma_2, \omega_2, ..., \mu_k, \sigma_k, \omega_k\\}$. (Note: The mixing weights $\omega$ are used implicitly in the E-step formula here).
-
 
 #### E-Step: The Expectation Step ####
 
-$\Theta_j$ (Capital Theta, with subscript j): This represents the parameters for a SINGLE cluster $j$. So, $\Theta_j = \{\mu_j, \sigma_j\}$.
-
 $P(\Theta_j | o_i, \Theta) = \frac{P(o_i | \Theta_j)}{\sum_{l=1}^{k} P(o_i | \Theta_l)}$
+
+where:
+
+$o_i$: The $i$-th data point (a single number).
+
+$k$: The total number of clusters.
+
+$j, l$: Indices used to refer to a specific cluster (from 1 to $k$).
+
+$\Theta$ (Capital Theta, no subscript): This represents ALL the parameters of the ENTIRE model. It's a collection of the parameters for every cluster: $\Theta = \\{\mu_1, \sigma_1, \omega_1, \mu_2, \sigma_2, \omega_2, ..., \mu_k, \sigma_k, \omega_k\\}$. (Note: The mixing weights $\omega$ are used implicitly in the E-step formula here).
+
+$\Theta_j$ (Capital Theta, with subscript j): This represents the parameters for a SINGLE cluster $j$. So, $\Theta_j = \{\mu_j, \sigma_j\}$.
 
 Left Side $P(\Theta_j | o_i, \Theta)$: This is what we want to calculate. In plain English, it means:
 
-
-
-
-"What is the probability that data point $o_i$ belongs to cluster $j$?"
-This probability is often called the "responsibility" or "soft assignment" of cluster $j$ for point $o_i$.
+"What is the probability that data point $o_i$ belongs to cluster $j$?", This probability is often called the "responsibility" or "soft assignment" of cluster $j$ for point $o_i$.
 
 Right Side (The Calculation): This is a form of Bayes' theorem.
 
