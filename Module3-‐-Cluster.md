@@ -307,3 +307,27 @@ Prob. it belongs to Cluster 1 = 0.8
 Prob. it belongs to Cluster 2 = 0.15
 
 Prob. it belongs to Cluster 3 = 0.05
+
+#### M-Step: The Maximization Step ####
+
+Now, we use the responsibilities calculated in the E-step to update our model parameters.
+
+Formula for the new Mean $\mu_j$ (it's just a weighted average):
+
+$\mu_j^{\text{new}} = \dfrac{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta) \cdot o_i}{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta)}$
+
+The new mean for cluster $j$ ($\mu_j$) is the average of all data points ($o_i$), where each point is weighted by its responsibility for cluster $j$ ( $P(\Theta_j|o_i, \Theta)$ ).
+
+Points that are highly likely to belong to cluster $j$ will have a large weight and will pull the cluster's new mean towards them. Points that are unlikely to belong will have a tiny weight and almost no influence.
+
+Formula for the new Standard Deviation $\sigma_j$:
+
+$\sigma_j^{\text{new}} = \sqrt{\dfrac{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta) (o_i - \mu_j^{\text{new}})^2}{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta)}}$
+
+This is the formula for a weighted standard deviation.
+
+The new standard deviation for cluster $j$ ($\sigma_j$) is the square root of the weighted average of the squared distances from each point ($o_i$) to the cluster's new mean ($\mu_j$).
+
+Again, the weights are the responsibilities. This measures the spread of the points that are "responsible" for that cluster.
+
+
