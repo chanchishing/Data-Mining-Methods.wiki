@@ -314,12 +314,6 @@ Numerator $P(o_i | \Theta_j)$: This is the likelihood. "Assuming point $o_i$ cam
 Denominator $\sum_{l=1}^{k} P(o_i | \Theta_l)$: This is the total evidence. It's the sum of the likelihoods over all possible clusters ($l=1$ to $k$). It acts as a normalization constant, ensuring that the responsibilities for a single point $o_i$ across all clusters sum up to 1.
 In summary, the E-step calculates a probability for every point-cluster pair. For example, for point $o_5$, it might calculate:
 
-Prob. it belongs to Cluster 1 = 0.8
-
-Prob. it belongs to Cluster 2 = 0.15
-
-Prob. it belongs to Cluster 3 = 0.05
-
 #### M-Step: The Maximization Step ####
 
 Now, we use the responsibilities calculated in the E-step to update our model parameters.
@@ -327,6 +321,14 @@ Now, we use the responsibilities calculated in the E-step to update our model pa
 Formula for the new Mean $\mu_j$ (it's just a weighted average):
 
 $\mu_j^{\text{new}} = \dfrac{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta) \cdot o_i}{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta)}$
+
+Where
+
+$n$: The total number of data points.
+
+$\mu_j$: The mean of the $j$-th cluster.
+
+$\sigma_j$: The standard deviation of the $j$-th cluster.
 
 The new mean for cluster $j$ ($\mu_j$) is the average of all data points ($o_i$), where each point is weighted by its responsibility for cluster $j$ ( $P(\Theta_j|o_i, \Theta)$ ).
 
