@@ -271,10 +271,6 @@ Let's create a glossary for the symbols on this slide first.
 
 $n$: The total number of data points.
 
-$k$: The total number of clusters.
-
-$j, l$: Indices used to refer to a specific cluster (from 1 to $k$).
-
 $\mu_j$: The mean of the $j$-th cluster.
 
 $\sigma_j$: The standard deviation of the $j$-th cluster.
