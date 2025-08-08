@@ -283,6 +283,9 @@ $\Theta$ (Capital Theta, no subscript): This represents ALL the parameters of th
 
 $\Theta = \\{\mu_1, \sigma_1, \omega_1, \mu_2, \sigma_2, \omega_2, ..., \mu_k, \sigma_k, \omega_k\\}$. (Note: The mixing weights $\omega$ are used implicitly in the E-step formula here).
 
+
+#### E-Step: The Expectation Step ####
+
 $\Theta_j$ (Capital Theta, with subscript j): This represents the parameters for a SINGLE cluster $j$. So, $\Theta_j = \{\mu_j, \sigma_j\}$.
 
 $P(\Theta_j | o_i, \Theta) = \frac{P(o_i | \Theta_j)}{\sum_{l=1}^{k} P(o_i | \Theta_l)}$
@@ -290,7 +293,7 @@ $P(\Theta_j | o_i, \Theta) = \frac{P(o_i | \Theta_j)}{\sum_{l=1}^{k} P(o_i | \Th
 Left Side $P(\Theta_j | o_i, \Theta)$: This is what we want to calculate. In plain English, it means:
 
 
-E-Step: The Expectation Step
+
 
 "What is the probability that data point $o_i$ belongs to cluster $j$?"
 This probability is often called the "responsibility" or "soft assignment" of cluster $j$ for point $o_i$.
