@@ -309,7 +309,7 @@ In summary, the E-step calculates a probability for every point-cluster pair. Fo
 
 Now, we use the responsibilities calculated in the E-step to update our model parameters.
 
-Formula for the new Mean $\mu_j$ (it's just a weighted average):
+Formula for the new Mean $\mu_j$ (it's just a weighted average, where the weights are the conditional probabilities, $P(\Theta_j|o_i, \Theta)$, of each cluster):
 
 $\mu_j^{\text{new}} = \dfrac{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta) \cdot o_i}{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta)}$
 
@@ -331,6 +331,6 @@ $\sigma_j^{\text{new}} = \sqrt{\dfrac{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta) (o_
 
 The new standard deviation for cluster $j$ ($\sigma_j$) is the square root of the weighted average of the squared distances from each point ($o_i$) to the cluster's new mean ($\mu_j$).
 
-Again, the weights are the responsibilities. This measures the spread of the points that are "responsible" for that cluster.
+Again, the weights, $P(\Theta_j|o_i, \Theta)$, are the responsibilities. This measures the spread of the points that are "responsible" for that cluster.
 
 
