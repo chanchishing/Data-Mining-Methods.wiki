@@ -352,11 +352,11 @@ Examples:
 
 This is the core reason why clustering fails in high dimensions. The "curse" refers to several related problems that arise as you add more dimensions:
 
-Sparsity: As you add dimensions, the data space grows exponentially larger. The same number of data points becomes increasingly spread out and sparse. Finding dense regions (clusters) becomes extremely difficult because everything is far apart.
+**Sparsity**: As you add dimensions, the data space grows exponentially larger. The same number of data points becomes increasingly spread out and sparse. Finding dense regions (clusters) becomes extremely difficult because everything is far apart.
 
-Meaningless Distances (Equidistance): In a very high-dimensional space, the distance between any given point and its nearest neighbor can become almost the same as the distance to its farthest neighbor. If all points are almost equally far from each other, distance-based methods like K-Means can no longer differentiate between close "cluster-mates" and distant non-members.
+**Meaningless Distances (Equidistance)**: In a very high-dimensional space, the distance between any given point and its nearest neighbor can become almost the same as the distance to its farthest neighbor. If all points are almost equally far from each other, distance-based methods like K-Means can no longer differentiate between close "cluster-mates" and distant non-members.
 
-Irrelevant Dimensions: Many of the added dimensions may be noisy or completely irrelevant to the underlying cluster structure. These irrelevant dimensions can confuse the algorithm and obscure the true clusters that might exist in a smaller subset of the dimensions.
+**Irrelevant Dimensions**: Many of the added dimensions may be noisy or completely irrelevant to the underlying cluster structure. These irrelevant dimensions can confuse the algorithm and obscure the true clusters that might exist in a smaller subset of the dimensions.
 
 ### 3. Solutions and Approaches ###
 Since direct application of standard clustering often fails, specialized techniques are needed.
