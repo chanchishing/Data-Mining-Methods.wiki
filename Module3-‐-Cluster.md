@@ -336,8 +336,6 @@ Formula for the new Standard Deviation $\sigma_j$:
 
 $\sigma_j^{\text{new}} = \sqrt{\dfrac{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta) (o_i - \mu_j^{\text{new}})^2}{\sum_{i=1}^{n} P(\Theta_j|o_i, \Theta)}}$
 
-This is the formula for a weighted standard deviation.
-
 The new standard deviation for cluster $j$ ($\sigma_j$) is the square root of the weighted average of the squared distances from each point ($o_i$) to the cluster's new mean ($\mu_j$).
 
 Again, the weights are the responsibilities. This measures the spread of the points that are "responsible" for that cluster.
