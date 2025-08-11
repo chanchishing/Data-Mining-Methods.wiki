@@ -395,7 +395,7 @@ Of course. Based on the transcript, here is a summary of the remaining topics co
 
 *   **Key Question to Ask:** "Does it make sense to find clusters that are defined by only a subset of features, and not just a subset of objects?"
 
-#### **2. Graph Clustering**
+## Graph Clustering
 
 *   **Motivation:** Deals with data that is naturally represented as a graph or network, where nodes are objects and edges represent relationships between them.
 *   **Examples:**
