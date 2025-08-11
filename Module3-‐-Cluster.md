@@ -390,6 +390,9 @@ Of course. Based on the transcript, here is a summary of the remaining topics co
 *   **Example from Lecture:**
     *   **Standard Clustering:** Might find a group of genes that behave similarly across *all* conditions.
     *   **Bi-Clustering:** Can find a group of genes that behave similarly *only under a specific subset of conditions* (e.g., they are all highly expressed under conditions B, E, and F, but behave differently under other conditions). It achieves this by simultaneously grouping the similar genes AND the relevant conditions.
+
+![alt](https://github.com/chanchishing/Data-Mining-Methods/blob/main/image/bi-clustering.png)
+
 *   **Key Question to Ask:** "Does it make sense to find clusters that are defined by only a subset of features, and not just a subset of objects?"
 
 #### **2. Graph Clustering**
