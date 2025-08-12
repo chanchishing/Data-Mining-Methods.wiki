@@ -1,0 +1,37 @@
+## Outlier Analysis**
+
+### **1. What is an Outlier (or Anomaly)?**
+
+*   **Core Idea:** While most data mining techniques (like classification, clustering) focus on finding general, "normal" patterns that apply to the majority of the data, outlier analysis focuses on the opposite: finding data objects that are **different from the norm**.
+*   These are also referred to as anomalies because they are abnormal.
+*   The goal of outlier analysis (or anomaly detection) is to find and understand these exceptions.
+
+### **2. The Importance of Outliers: Not Just Errors**
+
+*   A common misconception is that outliers are just errors in the data that should be found and removed.
+*   **Crucial Point:** In many real-world applications, outliers represent the **most significant and interesting discoveries**. The main goal of the analysis is often to find these rare events.
+*   **Examples:** Outliers can represent significant events, suspicious activities, or fraudulent behavior that needs to be understood and acted upon.
+
+### **3. Types of Outliers**
+
+Take a remote sensing dataset (surface temperature over time) as an example, to illustrate three main types of outliers:
+
+1.  **Global Outliers (or Point Outliers):**
+    *   **Definition:** An object is a global outlier based on its value alone, without needing additional context. It deviates significantly from the entire dataset.
+    *   **Example:** A single, extremely high temperature spike that is far above all other recorded values in the dataset. You can set a simple threshold (e.g., "anything above value X is an outlier").
+
+2.  **Contextual Outliers:**
+    *   **Definition:** An object is considered an outlier only within a **specific context**. The same value might be normal in a different context. Most real-world outliers are contextual.
+    *   **Context:** This can be defined by various attributes depending on the application.
+    *   **Example:** In the temperature data, a value might be within the overall global range but considered abnormally high for the winter season (the context). The context here is the time of year (season).
+
+3.  **Collective Outliers:**
+    *   **Definition:** A **collection or group of data objects** is considered an outlier, even if the individual points within the group are not significant outliers on their own.
+    *   **Key Idea:** It is the collective behavior, sequence, or structure of the group that is abnormal.
+    *   **Example:** A small "hump" or a significant "level shift" in the temperature data where a group of consecutive points collectively deviate from the established seasonal pattern. The anomaly is the group's behavior, not any single point within it.
+
+### **4. Real-World Application Scenarios (examples)**
+
+*   **Environmental Data:** Commute times (context: rush hour, weather), wind power generation (context: wind speed; outlier: potential turbine failure).
+*   **Social Data:** Social network activity (context: user, topic, time). A collective outlier could be a strange network structure among a subset of users, potentially indicating fake accounts.
+*   **Financial Market Data:** Stock prices (collective outliers: a subset of stocks changing together), credit card transactions (context: location, time, item type; outlier: potential fraud).
