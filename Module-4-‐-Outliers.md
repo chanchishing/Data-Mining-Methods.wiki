@@ -35,3 +35,67 @@ Take a remote sensing dataset (surface temperature over time) as an example, to 
 *   **Environmental Data:** Commute times (context: rush hour, weather), wind power generation (context: wind speed; outlier: potential turbine failure).
 *   **Social Data:** Social network activity (context: user, topic, time). A collective outlier could be a strange network structure among a subset of users, potentially indicating fake accounts.
 *   **Financial Market Data:** Stock prices (collective outliers: a subset of stocks changing together), credit card transactions (context: location, time, item type; outlier: potential fraud).
+
+
+## Anomaly Detection - Challenges
+
+### **1. Challenges in Anomaly Detection**
+
+Finding anomalies is not a simple task due to several inherent challenges:
+
+1.  **Vague Definition of Normal/Abnormal:**
+    *   There is often no clear, universally applicable definition of what constitutes an "abnormal" data point.
+    *   The boundary between normal and abnormal behavior is often blurry and highly dependent on the specific application domain.
+    *   Noisy real-world data further complicates this distinction (e.g., a normal user making an unusual but legitimate purchase).
+
+2.  **Efficiency and Scalability:**
+    *   **Latency is critical:** For applications like fraud detection, anomalies must be identified in real-time or very quickly to be useful.
+    *   **Scalability:** Modern systems generate huge amounts of data, and detection algorithms must be efficient enough to handle this volume.
+    *   **Adaptability:** Normal patterns can change over time. The detection system must be able to adapt to these evolving patterns.
+
+3.  **Interpretability and Explainability:**
+    *   It is increasingly important not just to flag an outlier, but to explain *why* it was considered an outlier.
+    *   "Black box" models that simply flag anomalies without providing reasons are often insufficient for real-world decision-making.
+
+## Anomaly Detection - Method
+
+### **1. Core Assumptions & Approaches to Anomaly Detection Method**
+
+Methods for anomaly detection can be categorized based on two key questions: the availability of labels and the underlying assumption about what makes something an outlier.
+
+**A) Based on Availability of Labels:**
+
+*   **Supervised Learning:** Assumes you have labeled data for both normal and abnormal cases. You can then train a standard classifier.
+*   **Semi-Supervised Learning:** Assumes you have some labels, but not for all data (e.g., you might have many labeled examples of "normal" but very few for "abnormal").
+*   **Unsupervised Learning:** Assumes you have no pre-defined labels. The algorithm must discover anomalies based purely on the data's intrinsic structure.
+
+**B) Based on the Assumption of "Abnormal":**
+
+*   **Statistical Models:** Assumes that normal and abnormal data are generated from different statistical distributions (e.g., different Gaussian models).
+*   **Majority vs. Minority:** Assumes that normal objects belong to the majority class, while abnormal objects are rare and belong to the minority class.
+*   **Proximity:** Assumes that normal objects are "close" to many other objects, while abnormal objects are "far away" from most others. This can be measured by distance or density.
+
+### **2. Anomaly Detection Methods**
+
+There are two major categories of methods based on the above assumptions:
+
+**1. Classification-Based Methods (Supervised)**
+
+*   **How it works:** Uses labeled data (normal vs. abnormal cases) to train a classifier. The model then predicts whether new, unseen data points are normal or abnormal.
+*   **Key Consideration:** The model can handle multiple types of normal and abnormal classes (e.g., different kinds of fraud).
+*   **Challenges:**
+    *   **Class Imbalance:** In most real-world scenarios, normal cases vastly outnumber abnormal cases. This significant skew can bias standard classifiers. The chosen method must be able to handle imbalanced classes.
+    *   **Detecting New Patterns:** Supervised models can only detect anomalies similar to what they have been trained on. They are often ineffective at identifying completely new types of anomalies or attacks that were not in the training data.
+
+**2. Clustering-Based Methods (Unsupervised)**
+
+*   **How it works:** Applies a clustering algorithm to the unlabeled data.
+*   **Core Assumption:** Leverages the "majority vs. minority" idea.
+    *   Objects belonging to large, dense clusters are considered **normal**.
+    *   Objects belonging to very small clusters or that do not belong to any cluster at all are considered **abnormal (outliers)**.
+*   **Advantages:**
+    *   **Generalizable:** Does not require labeled data, making it flexible and applicable to many different domains.
+    *   Naturally supports multiple normal/abnormal classes (represented by different clusters).
+*   **Challenges:**
+    *   The effectiveness depends entirely on the chosen clustering algorithm (e.g., its ability to handle different cluster shapes).
+    *   The quality of the results relies heavily on the definition of the similarity/distance measure used by the clustering algorithm.
