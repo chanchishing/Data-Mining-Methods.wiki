@@ -1,4 +1,4 @@
-## Outlier Analysis**
+## Outlier Analysis
 
 ### **1. What is an Outlier (or Anomaly)?**
 
