@@ -181,7 +181,7 @@ Standard methods are good for *global anomalies*, but specialized techniques are
 *   **Definition:** A specific type of sequence data where each data point is associated with a **timestamp**. The data is often collected at equal intervals, but not always.
 *   **Goal of Analysis:** To understand how data **changes over time**.
 
-#### Decomposing a Time Series Signal####
+#### Decomposing a Time Series Signal ####
 
 A complex time series signal can often be understood by breaking it down into several core components. The observed signal is the combined effect of these components.
 
