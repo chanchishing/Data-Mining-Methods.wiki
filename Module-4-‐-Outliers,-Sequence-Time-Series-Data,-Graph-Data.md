@@ -145,3 +145,49 @@ Standard methods are good for *global anomalies*, but specialized techniques are
         1.  **Identify Structure:** Find relationships that group objects together (e.g., by time, location, or type).
         2.  **Create "Super Objects":** Combine these related individual data points into a single "super object."
         3.  **Transform to Global Problem:** Treat each "super object" as a single data point. Apply standard (global) anomaly detection methods to find which *groups* (super objects) are abnormal.
+
+
+## Mining Sequence and Time Series Data
+
+### **1. Sequence Data**
+
+*   **Definition:** A sequence is an **ordered list of items or events**. Unlike an itemset (e.g., a single shopping basket), the order in a sequence matters.
+*   **Examples:**
+    *   **Biology:** DNA, RNA, and protein sequences.
+    *   **Customer Behavior:** A sequence of transactions made by a customer over time.
+    *   **Finance:** The sequence of a stock's price over multiple days.
+    *   **GIS:** The trajectory of a migrating bird or a moving vehicle.
+
+### **3. Key Mining Tasks for Sequence Data**
+
+1.  **Finding Frequent Subsequences (Sequential Pattern Mining):**
+    *   **Goal:** To discover subsequences that appear frequently in the dataset.
+    *   **Analogy:** Similar to finding frequent itemsets, but here the order is preserved.
+    *   **Application:** Can be used for prediction and recommendation. If customers who buy "Product A" often buy "Product B" *afterward*, you can recommend Product B to new customers who just bought A.
+
+2.  **Pairwise Sequence Alignment:**
+    *   **Goal:** To find the best way to line up two (often long) sequences to highlight their similarities.
+    *   **Key Idea:** The alignment may not be a perfect one-to-one match. The algorithm must handle mismatches and gaps, often by applying a penalty for them. The "best" alignment is the one that maximizes the overall similarity score.
+    *   **Application:** Crucial in bioinformatics for comparing DNA or protein sequences to find functional similarities.
+    *   **Example Method (BLAST):** A famous and efficient alignment algorithm that works by breaking one sequence into small "words" or snippets, building a dictionary of these and their neighbors, and then using this dictionary to quickly find matches in the second sequence.
+
+3.  **Sequence Modeling and Prediction:**
+    *   **Goal:** To understand the underlying structure of a sequence in order to predict future events.
+    *   **Example Method (Markov Chain Model):** A graph-based model where nodes represent states (or items in the sequence) and directed edges represent the **transition probability** of moving from one state to the next. The probability of an entire sequence can be calculated by combining the probabilities of its individual transitions.
+
+
+### **4. Time Series Data**
+
+*   **Definition:** A specific type of sequence data where each data point is associated with a **timestamp**. The data is often collected at equal intervals, but not always.
+*   **Goal of Analysis:** To understand how data **changes over time**.
+
+#### Decomposing a Time Series Signal####
+
+A complex time series signal can often be understood by breaking it down into several core components. The observed signal is the combined effect of these components.
+
+1.  **Overall Trend:** The long-term, high-level direction of the data (e.g., is it generally increasing, decreasing, or flat over time?).
+2.  **Cyclical (or Seasonal) Pattern:** A repeating pattern that occurs at regular intervals. The cycles can be daily, weekly, seasonal (annual), etc., depending on the application.
+3.  **Random Noise:** The irregular, random fluctuations that are inherent in almost any real-world data and don't fit the trend or cyclical patterns.
+4.  **Anomalies (Outliers):** Significant data points that stand out even after accounting for the trend, cyclical patterns, and random noise. These often represent important, unusual events.
+
+By decomposing a time series in this way, analysts can better understand the underlying forces driving the data and detect meaningful patterns or events.
