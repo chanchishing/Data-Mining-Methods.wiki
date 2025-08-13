@@ -99,3 +99,49 @@ There are two major categories of methods based on the above assumptions:
 *   **Challenges:**
     *   The effectiveness depends entirely on the chosen clustering algorithm (e.g., its ability to handle different cluster shapes).
     *   The quality of the results relies heavily on the definition of the similarity/distance measure used by the clustering algorithm.
+
+
+### 3. Proximity-Based Methods
+
+The core assumption is that normal data points are close to many other points (in dense neighborhoods), while anomalies are far from others.
+
+*   **A. Distance-Based Methods (Absolute Proximity)**
+    *   **Concept:** Measures the absolute distance of a point to its neighbors (e.g., its K-Nearest Neighbors).
+    *   **Mechanism:** An anomaly score is calculated based on distance. If the distance exceeds a certain threshold, the point is considered an anomaly.
+    *   **Limitation:** This method can fail when the data contains clusters of varying densities. For example, a point might be closer in absolute distance to a dense cluster but still be an anomaly because it sits alone in a sparse region.
+
+*   **B. Density-Based Methods (Relative Proximity)**
+    *   **Concept:** Instead of absolute distance, this method evaluates the *local density* of a point relative to its neighbors.
+    *   **Mechanism:** An object is considered normal if it resides in a region with a density similar to its neighbors (like the Epsilon-neighborhood concept in DBScan clustering). An object in a low-density area, even if close to a high-density cluster, is flagged as an anomaly.
+    *   **Key takeaway:** The choice between distance and density depends on your specific data and problem.
+
+
+### 4. Semi-Supervised Methods
+
+This approach is used when you have a large unlabeled dataset but also a small number of labeled examples (e.g., a few known fraud cases and a few known normal cases).
+
+*   **General Process:**
+    1.  **Cluster First:** Perform unsupervised clustering (e.g., K-Means, DBScan) on the *entire* dataset (both labeled and unlabeled points).
+    2.  **Label Clusters:** Use the small set of existing labels to infer labels for the clusters.
+        *   If a cluster contains many points labeled "normal," the entire cluster can be labeled as "normal."
+        *   Small clusters, points that don't belong to any cluster, or clusters containing known "abnormal" points are likely abnormal.
+    3.  **Build a Classifier:** This process creates a large, newly-labeled dataset. Use this dataset to train a standard supervised classification model. This new model can then be used to detect future anomalies with higher accuracy.
+
+### 5. Handling Specific Anomaly Types (Contextual , Collective Anomaly)
+
+Standard methods are good for *global anomalies*, but specialized techniques are needed for other types.
+
+*   **A. Contextual Anomaly Detection**
+    *   **Concept:** A data point is only considered an anomaly within a specific context.
+    *   **Example:** A power generation level might be normal on a cloudy day but anomalous on a sunny day.
+    *   **Process:**
+        1.  **Identify Context:** Separate attributes into **contextual attributes** (e.g., weather, time of day) and **behavioral attributes** (e.g., power output). This can be done using domain knowledge, frequent pattern analysis, or subspace analysis.
+        2.  **Transform to Global Problem:** Filter the dataset to a specific context (e.g., "all sunny days"). Then, apply standard (global) anomaly detection methods on this filtered subset to find anomalies relevant to that context.
+
+*   **B. Collective Anomaly Detection**
+    *   **Concept:** A group of related data points is anomalous together, even though individual points might seem normal.
+    *   **Example:** A small fluctuation in requests from one machine is normal, but similar fluctuations from hundreds of machines at once could signal a Distributed Denial-of-Service (DDoS) attack.
+    *   **Process (using "Super Objects"):**
+        1.  **Identify Structure:** Find relationships that group objects together (e.g., by time, location, or type).
+        2.  **Create "Super Objects":** Combine these related individual data points into a single "super object."
+        3.  **Transform to Global Problem:** Treat each "super object" as a single data point. Apply standard (global) anomaly detection methods to find which *groups* (super objects) are abnormal.
