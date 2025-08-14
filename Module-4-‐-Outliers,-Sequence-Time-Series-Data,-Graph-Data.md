@@ -244,3 +244,61 @@ There are several key patterns you can mine for in a Graph:
     *   **Problem:** OSNs can contain malicious accounts (e.g., bots, spammers) and harmful behaviors (e.g., harassment, misinformation).
     *   **Role of Data Mining:** Use data mining techniques (often anomaly detection) to automatically detect these malicious accounts and behaviors.
     *   **Challenges:** Detection must be both **efficient** (fast) and **scalable** to handle the massive size and real-time nature of online social networks.
+
+
+## Mining Web Data & Data Fusion
+
+### **1. Introduction to Web Data**
+
+*   **What is Web Data?** It's not just the text on a webpage. Web data is a rich combination of multiple data types.
+*   **Key Components:**
+    *   **Content:** Text, images, audio, video.
+    *   **Structure:** The crucial element of **hyperlinks**, which connect pages and create a massive graph structure.
+*   The power of web data mining comes from leveraging these different types of information together.
+
+### **2. The Power of Combining Data Types: An Image Clustering Example**
+
+Imagine you want to cluster images found on the web. You can use different layers of information to improve the quality of your clusters:
+
+1.  **Level 1: Image Content Only:**
+    *   Cluster images based on their pixel data (visual similarity).
+    *   **Result:** You find images that look visually similar. This is useful for "find more images like this one" tasks.
+
+2.  **Level 2: Adding Surrounding Text:**
+    *   Combine the image content with the text descriptions found on the same webpage.
+    *   **Result:** You get a more **semantic** understanding. The text provides context for what the image is about, helping to group images by topic, not just appearance.
+
+3.  **Level 3: Adding Hyperlinked Pages:**
+    *   Incorporate information from pages that link to (or are linked from) the image's page. Linked pages are usually topically related.
+    *   **Result:** This further enriches the context, allowing you to discover groups of related topics and hidden relationships.
+
+### **3. Applications of Web Data Mining**
+
+*   **Search Engines:** The most obvious application. They use complex mining strategies that consider content, links, and other signals to return relevant search results.
+*   **Recommender Systems:** These systems are crucial when users *don't* know what they are looking for. They mine patterns of similarity and relationships to proactively recommend new content (e.g., news articles, products) that a user might be interested in.
+*   **Knowledge Graphs:** A major research frontier. The goal is to integrate vast amounts of information from the web (and other sources) into a large, structured graph that represents real-world entities and their relationships. This underlying knowledge base can power many advanced applications.
+
+
+### **4. Data Fusion (or Multimodal Data Fusion)**
+
+*   **Core Idea:** The concept of combining different data types is not limited to the web. Data fusion is a general and powerful data mining approach applicable to many domains.
+*   **Goal:** To merge and analyze diverse data sources to gain insights that would be impossible to get from any single source alone.
+
+*   **Examples:**
+    *   **Event Recommendation:** Fusing data about user groups (e.g., a "sports" group), the events they organize, and individual user attendance records to predict who will attend future events or how to organize more successful events.
+    *   **Air Pollution Prediction (PM2.5):** Fusing data from multiple, very different sources:
+        *   Air quality monitoring station readings (time series data).
+        *   Population density maps.
+        *   Road traffic networks.
+        *   Meteorological data (temperature, wind speed/direction).
+
+### **5. Challenges and Approaches in Data Fusion**
+
+*   **Key Questions:**
+    *   How do you represent the different types of data?
+    *   How do you combine or group the information?
+*   **Approaches to Grouping:**
+    *   **Early Fusion:** Concatenate all features from all data sources into one giant vector and then perform mining.
+    *   **Late Fusion:** Build a separate model for each data type individually and then combine their predictions at the end.
+    *   **Intermediate Fusion:** Group certain types of data together for modeling, creating a hybrid approach.
+*   This is an active and important area of ongoing research.
