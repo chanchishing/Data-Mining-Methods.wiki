@@ -191,3 +191,56 @@ A complex time series signal can often be understood by breaking it down into se
 4.  **Anomalies (Outliers):** Significant data points that stand out even after accounting for the trend, cyclical patterns, and random noise. These often represent important, unusual events.
 
 By decomposing a time series in this way, analysts can better understand the underlying forces driving the data and detect meaningful patterns or events.
+
+
+## Mining on Graph Data and Online Social Network (OSN) Data
+
+### **1. Introduction to Graph Data**
+
+*   **Core Structure:** A graph consists of **vertices** (nodes or entities) and **edges** (links) that capture the **relationships** between those entities.
+*   **Power and Generality:** This is a very powerful and general abstraction that can model many different real-world scenarios.
+*   **Examples:**
+    *   **Movie Networks:** Entities can be movies, actors, directors, genres, etc. Edges can represent an actor starring in a movie, a director making a movie, or two movies sharing the same genre.
+    *   **Physical Networks:** Road networks, communication networks, power grids.
+    *   **Biological Networks:** Bird migration paths, protein-protein interaction networks.
+
+*   **Properties of Edges (Links):**
+    *   **Undirected:** Represents a symmetric relationship (e.g., a friendship between A and B).
+    *   **Directed:** Represents an asymmetric relationship (e.g., user A initiated a conversation with user B).
+    *   **Weighted:** Represents the strength or frequency of a relationship (e.g., how often two friends communicate).
+
+### **2. Key Graph Mining Tasks**
+
+There are several key patterns you can mine for in a Graph:
+
+*   **Finding Frequent Subgraphs:** Identifying small graph structures or patterns that appear frequently within a larger graph. This is analogous to frequent itemset or subsequence mining.
+    *   **Application:** In a protein network, a frequent subgraph might correspond to a common functional module.
+*   **Anomaly Detection:** Finding subgraphs or nodes that have a structure that is significantly different from the norm. This can be used to identify suspicious activity.
+*   **Graph Modeling:** Understanding the high-level properties of a graph.
+    *   **Examples:** How connected are the nodes on average? What is the distribution of connections (do a few nodes have many connections while most have few)?
+*   **Link Prediction:** Predicting which new edges are likely to form in the future.
+    *   **Application:** Recommending new friends on a social network ("people you may know").
+
+
+### **3. Focus: Online Social Networks (OSNs)**
+
+*   **Definition:** A special, rich type of graph where nodes are users (or groups) and content. Edges represent interactions between users or between users and content (e.g., friendships, "likes," retweets).
+
+### **4. Mining Tasks Specific to Online Social Networks**
+
+1.  **Modeling OSN Structure:**
+    *   **"Six Degrees of Separation":** Studying how closely connected users are in a large network.
+    *   **Community Detection:** Identifying groups of users who are more densely connected to each other than to the rest of the network, often due to shared interests, location, etc.
+
+2.  **User Profiling and Understanding:**
+    *   **Topical Modeling & Sentiment Analysis:** Analyzing the text of user posts to understand *what* people are talking about and *how they feel* about it (positive, negative, angry, etc.).
+
+3.  **Information Diffusion:**
+    *   **Goal:** To understand how information, news, or rumors propagate through the network.
+    *   **Mechanism:** Information typically spreads through follower/friendship links.
+    *   **Application:** Can be used to optimize recommendation strategies or predict the reach of a piece of content.
+
+4.  **Cyber-Safety and Security:**
+    *   **Problem:** OSNs can contain malicious accounts (e.g., bots, spammers) and harmful behaviors (e.g., harassment, misinformation).
+    *   **Role of Data Mining:** Use data mining techniques (often anomaly detection) to automatically detect these malicious accounts and behaviors.
+    *   **Challenges:** Detection must be both **efficient** (fast) and **scalable** to handle the massive size and real-time nature of online social networks.
