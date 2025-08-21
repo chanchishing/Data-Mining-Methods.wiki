@@ -349,13 +349,40 @@ In the above example it happened that all the FP-conditional tree are either emp
 
 We go through the same procedure of identifying Conditional Pattern Base and then find the Frequent item of Conditional Pattern Base after that pruned the Conditional Pattern Base
 
-
-   | item | Conditional Pattern Base   | frequent item of Conditional Pattern base | pruned Conditional Pattern Base |
-   |------|----------------------------|-------------------------------------------|---------------------------------|
-   | c    |                            |                                           |                                 | 
-   | a    |                            |                                           |                                 | 
-   | b    | { (a) : 15, (c) : 10 }     | (a:15), (c,10)                            |  { (a) : 15, (c) : 10 }         |
-
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Conditional Pattern Base</th>
+      <th>Frequent Item<br>of Conditional Pattern<br>base</th>
+      <th>Infrequent Item<br>of Conditional Pattern<br>base</th>
+      <th>Pruned Conditional Pattern Base</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>c</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>a</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>b</td>
+      <td>{ (a) : 15, (c) : 10 }</td>
+      <td>(a:15), (c:10)</td>
+      <td></td>
+      <td>{ (a) : 15, (c) : 10 }</td>
+    </tr>
+  </tbody>
+</table>
 
 The b FP-conditional tree will become
 
