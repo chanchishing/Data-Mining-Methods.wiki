@@ -238,7 +238,7 @@
    | c    | { (f) : 3, ():1} |
    | f    | { () : 4} |
 
-   The second step is create the **Conditional FP-tree** for all items in the header table, also starting for the bottom item of the header table (p).   By treating the conditional pattern base of p as a new smaller transaction database: 
+   The second step is create the **Conditional FP-tree** for all items in the header table, also starting for the bottom item of the header table (p).   By treating the conditional pattern base of p as a new smaller transaction database and prune it by removing infrequent items from it: 
 
 <table>
   <thead>
@@ -295,6 +295,8 @@
     </tr>
   </tbody>
 </table>
+
+   Then create the FP-conditional tree using the Pruned Conditional Pattern Base of each frequent node: 
 
 
 ```
