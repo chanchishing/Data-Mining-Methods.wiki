@@ -296,7 +296,7 @@
   </tbody>
 </table>
 
-   Then create the FP-conditional tree using the Pruned Conditional Pattern Base of each frequent node: 
+   Then for each frequent node, create the FP-conditional tree using the respective Pruned Conditional Pattern Base of the node: 
 
 
 ```
