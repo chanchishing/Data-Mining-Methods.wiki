@@ -240,14 +240,61 @@
 
    The second step is create the **Conditional FP-tree** for all items in the header table, also starting for the bottom item of the header table (p).   By treating the conditional pattern base of p as a new smaller transaction database: 
 
-   | item | Conditional Pattern Base          | frequent item of Conditional Pattern base | pruned Conditional Pattern Base |
-   |------|-----------------------------------|-------------------------------------------|---------------------------------|
-   | p    | { (f, c, a, m) : 2, (c, b) : 1 }  | (c:3)                                     | {(c):2,(c):1}                   | 
-   | m    | { (f, c, a) : 2, (f,c,a,b) : 1 }  | (f:3), (c:3), (a:3)                       | {(f,c,a):2,(f,c,a):1}            | 
-   | b    | { (f, c, a) : 1, (f) : 1 , (c):1} |                                           |                                 |
-   | a    | { (f, c) : 3}                     | (f:3), (c:3)                              | { (f, c) : 3}                   |   
-   | c    | { (f) : 3, ():1}                  | (f:3)                                     | { (f) : 3}                      |
-   | f    | { () : 4}                         |                                           |                                 |
+<table>
+  <thead>
+    <tr>
+      <th>item</th>
+      <th>Conditional Pattern Base</th>
+      <th>frequent item of Conditional Pattern base</th>
+      <th>infrequent item of Conditional Pattern base</th>
+      <th>pruned Conditional Pattern Base</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>p</td>
+      <td>{ (f, c, a, m) : 2, (c, b) : 1 }</td>
+      <td>(c:3)</td>
+      <td>(f:2), (a:2), (m:2), (b:1)</td>
+      <td>{(c):2,(c):1}</td>
+    </tr>
+    <tr>
+      <td>m</td>
+      <td>{ (f, c, a) : 2, (f,c,a,b) : 1 }</td>
+      <td>(f:3), (c:3), (a:3)</td>
+      <td>(b:1)</td>
+      <td>{(f,c,a):2,(f,c,a):1}</td>
+    </tr>
+    <tr>
+      <td>b</td>
+      <td>{ (f, c, a) : 1, (f) : 1 , (c):1}</td>
+      <td></td>
+      <td>(f:2), (c:2), (a:1)</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>a</td>
+      <td>{ (f, c) : 3}</td>
+      <td>(f:3), (c:3)</td>
+      <td></td>
+      <td>{ (f, c) : 3}</td>
+    </tr>
+    <tr>
+      <td>c</td>
+      <td>{ (f) : 3, ():1}</td>
+      <td>(f:3)</td>
+      <td></td>
+      <td>{ (f) : 3}</td>
+    </tr>
+    <tr>
+      <td>f</td>
+      <td>{ () : 4}</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 
 ```
