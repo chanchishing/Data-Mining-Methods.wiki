@@ -415,7 +415,8 @@ Now both the branch are single branched, we could get the frequent item from of 
 
 **Association Rule**: We can define respective threshold of Support and Confidence such that if $P(A \cap B)$ and $P(Y|X)$ is greater then certain values, then Y is associated with X, $X \Rightarrow Y$
    
-  
+  Association can sometimes misleading by extreme popularity of an item. (e.g. An extremely popular item will have high association will all items since everyone buy the popular item.)
+
 ## Correlation Rule ##
 
 - Correlation does **NOT** imply causality
