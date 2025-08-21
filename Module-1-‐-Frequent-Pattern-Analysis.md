@@ -458,7 +458,7 @@ In doing correlation analysis, depending on situation, we may need to take into 
 
 **Imbalance Ratio**: If the support of two itemsets is very imbalance, the correlation measures will be sensitive to small change of the support counts, therefore it is also important to check the Imbalance Ratio of the two itemsets before drawing conclusion on correlations.  If the imbalance ratio is close to zero, then we have two itemsets with balanced support. 
 
-$Imbalance Ratio(A,B)=\dfrac{\lvert support(A)-support(B) \rvert \} {support(A)+support(B)-suport(A \cup B}$
+$Imbalance Ratio(A,B)=\dfrac{\lvert support(A)-support(B) \rvert \} {support(A)+support(B)-suport(A \cup B)}$
 
 
 ## Anti-monotonic and Monotonic property/constraint ##
