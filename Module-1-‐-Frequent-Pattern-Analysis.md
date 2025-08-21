@@ -243,11 +243,11 @@
 <table>
   <thead>
     <tr>
-      <th>item</th>
+      <th>Item</th>
       <th>Conditional Pattern Base</th>
-      <th>frequent item of Conditional Pattern base</th>
-      <th>infrequent item of Conditional Pattern base</th>
-      <th>pruned Conditional Pattern Base</th>
+      <th>Frequent Item of<br> Conditional Pattern<br> base</th>
+      <th>Infrequent Item of<br> Conditional Pattern<br> base</th>
+      <th>Pruned Conditional Pattern Base</th>
     </tr>
   </thead>
   <tbody>
