@@ -176,13 +176,13 @@ Substituting the naive assumption back into our simplified classification goal, 
 $Class = argmax_{Class} [ \prod\limits_{i=0}^n P(X_i|\text{Class}) * P(\text{Class})]$
 
 
-- **Zero-Frequency Problem:** If a categorical feature value doesn't appear with a particular class in the training data, it will make the whole producto of $\prod\limits_{i=0}^n P(X_i|\text{Class})$ be zero. In this situation, a small "pseudo-count" of $\alpha=1$ (known as **Laplace (add-1) Smoothing**) to all feature counts of the data/observation. This ensures that no probability ever becomes exactly zero. [Laplace Smoothing, $\alpha=1$, is a special case of Lidstone smoothing where $\alpha$ is a small positive number, usually smaller than 1, as a regularization parameter to regulate overfitting.]
+- **Zero-Frequency Problem:** If a categorical feature value doesn't appear with a particular class in the training data, it will make the whole producto of $\prod\limits_{i=0}^n P(X_i|\text{Class})$ be zero. In this situation, a small "pseudo-count" of $\alpha=1$ (known as **Laplace (add-1) Smoothing**) to all feature counts of the data/observation. This ensures that no probability ever becomes exactly zero. [**Laplace Smoothing**, $\alpha=1$, is a special case of **Lidstone Smoothing** where $\alpha$ is a small positive number, usually smaller than 1, as a regularization parameter to regulate overfitting.]
 
 Lidstone Smoothing:
 
 $P(X_i = v | \text{Class}_k) = \dfrac{\text{count}(X_i=v, \text{Class}_k) + \alpha}{\text{count}(\text{Class}_k) + (\alpha \cdot N_i) }$ 
 
-Laplace (add-1) Smoothing $\alpha=1$:
+Laplace (add-1) Smoothing ($\alpha=1$):
 
 $P(X_i = v | \text{Class}_k) = \dfrac{\text{count}(X_i=v, \text{Class}_k) + 1}{\text{count}(\text{Class}_k) + (1 \cdot N_i) }$ 
 
