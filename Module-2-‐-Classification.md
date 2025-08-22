@@ -96,7 +96,7 @@ Gini Impurity measures the likelihood of making a classification error if we ran
 
   $p_i \cdot p_i =p_i^2$ will then be the probability of the guess is correct.
 
-A lower Gini Impurity indicates higher purity.  When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.  
+A lower Gini Impurity (i.e. a larger $p_i$) indicates higher purity.  When splitting on an attribute, the Gini impurity of the split is calculated as the weighted average of the Gini impurities of the resulting child nodes. The attribute that results in the lowest weighted Gini impurity (or highest Gini Gain) is chosen.  
 
 &nbsp;  
 **Gain Ratio** - to address flaw of Information Gain
