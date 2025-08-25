@@ -413,7 +413,9 @@ This Bayesian Belief Network allows you to:
         **Step 3: Calculate the final conditional probability**
 
         $P(\text{Grass Wet = T} | \text{Rain = T}) = \dfrac{P(\text{Grass Wet = T, Rain = T})}{P(\text{Rain = T})}$
+
         $P(\text{Grass Wet = T} | \text{Rain = T}) = \dfrac{0.2727}{0.3}$
+
         $P(\text{Grass Wet = T} | \text{Rain = T}) = 0.909$
 
 ## Support Vector Machines (SVM) ##
