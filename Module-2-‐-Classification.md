@@ -556,7 +556,7 @@ From this matrix, several key performance metrics are calculated:
 
 *   **Accuracy:** The overall proportion of correct predictions: $Accuracy=\dfrac{(TP + TN)} {All\ Cases}$.
 
-*   **Precision:** The proportion of predicted positives that were actually correct: $Precision=\dfrac{TP} {TP + NP}$.
+*   **Precision:** The proportion of predicted positives that were actually correct: $Precision=\dfrac{TP} {TP + FP}$.
 
 
 
