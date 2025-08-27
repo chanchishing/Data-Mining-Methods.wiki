@@ -437,7 +437,7 @@ Now both the branch are single branched, we could get the frequent item from of 
   $c$ and $r$ are no. of rows and columns count of confusion table
 
 
-  The chi-square statistic is used to calculate a p-value. The p-value represents the probability of observing the data (or more extreme data) if the variables were truly independent. A small p-value (typically less than 0.05) suggests that the observed relationship is not likely due to chance, and we reject the null hypothesis of independence (reject **not corelated**). chi-square statistics alone cannot tell the correlation is positively or negatively related.
+  The chi-square statistic is used to calculate a p-value. The p-value represents the probability of observing the data (or more extreme data) if the variables were truly independent. A small p-value (typically less than 0.05) suggests that the observed relationship is not likely due to random chance, and we reject the null hypothesis of independence (reject **not corelated**). chi-square statistics alone cannot tell the correlation is positively or negatively related.
 
 - $lift(A,B)= \dfrac{P(A \cup B)}{P(A)\ P(B)}$ 
    
