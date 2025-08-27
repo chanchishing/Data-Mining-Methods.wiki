@@ -24,13 +24,14 @@
 K-Means is a simple, iterative process.
 
 -    **The Algorithm Steps:**
-    1.  **Initialization:** Choose **K** initial centroids. This can be done randomly or by using domain knowledge.
 
-    2.  **Assignment Step:** For each of the *n* objects, calculate its distance to all *K* centroids and assign the object to the cluster of the **nearest centroid**.
+   1.  **Initialization:** Choose **K** initial centroids. This can be done randomly or by using domain knowledge.
 
-    3.  **Update Step:** After all objects are assigned, recalculate the centroid for each of the *K* clusters by taking the mean of all the objects currently in that cluster.
+   2.  **Assignment Step:** For each of the *n* objects, calculate its distance to all *K* centroids and assign the object to the cluster of the **nearest centroid**.
 
-    4.  **Repeat:** Go back to Step 2 (Assignment) and repeat the process until the centroids become **stable** (i.e., they no longer change, or change very little, between iterations).
+   3.  **Update Step:** After all objects are assigned, recalculate the centroid for each of the *K* clusters by taking the mean of all the objects currently in that cluster.
+
+   4.  **Repeat:** Go back to Step 2 (Assignment) and repeat the process until the centroids become **stable** (i.e., they no longer change, or change very little, between iterations).
 
 -   **Computational Complexity:** **$O(nKt)$**
     -   **$n$:** number of objects
