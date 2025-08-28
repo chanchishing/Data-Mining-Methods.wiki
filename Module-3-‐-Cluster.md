@@ -59,7 +59,6 @@ K-Means is a simple, iterative process.
         -   This can distort the representation of the cluster and affect subsequent assignments.
 
 
-Of course. Here is a summary of the K-Medoids method as described in the lecture transcript, formatted as notes.
 
 
 ### **5. K-Medoids Clustering**
@@ -383,7 +382,6 @@ Dimension Growth (Bottom-Up): Start by finding clusters in single dimensions and
 Frequent Pattern-Based: Treat dimensions as "items" and find "frequent itemsets" of dimensions that co-occur in dense regions of the data. These frequent patterns naturally define relevant subspaces for clustering.
 
 
-Of course. Based on the transcript, here is a summary of the remaining topics covered in the lecture after the discussion on subspace clustering.
 
 
 ## Bi-Clustering (or Co-Clustering)
@@ -391,7 +389,7 @@ Of course. Based on the transcript, here is a summary of the remaining topics co
 *   **Motivation:** This technique is particularly useful for matrix-like data, such as gene expression data where rows are genes and columns are experimental conditions.
 *   **Core Idea:** Instead of just clustering the rows (objects) based on all columns (features), bi-clustering performs a **simultaneous clustering of both rows and columns**.
 *   **Goal:** To find **sub-matrices** (or "bi-clusters") where a specific subset of objects exhibits similar behavior across a specific subset of features.
-*   **Example from Lecture:**
+*   **Example:**
     *   **Standard Clustering:** Might find a group of genes that behave similarly across *all* conditions.
     *   **Bi-Clustering:** Can find a group of genes that behave similarly *only under a specific subset of conditions* (e.g., they are all highly expressed under conditions B, E, and F, but behave differently under other conditions). It achieves this by simultaneously grouping the similar genes AND the relevant conditions.
 
