@@ -281,7 +281,7 @@ Repeat: Go back to step 2 with the new parameters.
 
 4. Keep repeating the E and M steps until the parameters stop changing significantly (the algorithm has converged).
 
-Below is a simplified version of the EM algorithm which there is only one feature in the data to illustrate how the EM algorithm works, in real data set with multiple features, $\mu_j$ is a vector for the mean of each feature and $\sigma^2$ is the covariance matrix $\Sum$ of all features.
+Below is a simplified version of the EM algorithm which there is only one feature in the data to illustrate how the EM algorithm works, in real data set with multiple features, $\mu_j$ is a vector for the mean of each feature and $\sigma^2$ is the covariance matrix $\Sigma$ of all features.
 
 #### E-Step: The Expectation Step ####
 
