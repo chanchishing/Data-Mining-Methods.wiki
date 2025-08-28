@@ -303,7 +303,7 @@ Left Side $P(\Theta_j | o_i, \Theta)$: This is what we want to calculate. In pla
 
 "What is the probability that data point $o_i$ belongs to cluster $j$?", This probability is often called the "responsibility" or "soft assignment" of cluster $j$ for point $o_i$.
 
-Right Side (The Calculation): This is a form of Bayes' theorem.
+Right Side (The Calculation): This is a form of Bayes' theorem (Law of Total Probability).
 
 Numerator $P(o_i | \Theta_j)$: This is the likelihood. "Assuming point $o_i$ came from cluster $j$, how probable is it?" You calculate this using the Gaussian probability density function (PDF) with the mean $\mu_j$ and standard deviation $\sigma_j$ of that cluster.
 Denominator $\sum_{l=1}^{k} P(o_i | \Theta_l)$: This is the total evidence. It's the sum of the likelihoods over all possible clusters ($l=1$ to $k$). It acts as a normalization constant, ensuring that the responsibilities for a single point $o_i$ across all clusters sum up to 1.
