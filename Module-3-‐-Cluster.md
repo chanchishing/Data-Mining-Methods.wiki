@@ -297,7 +297,7 @@ $j, l$: Indices used to refer to a specific cluster (from 1 to $k$).
 
 $\Theta$ (Capital Theta, no subscript): This represents ALL the parameters of the ENTIRE model. It's a collection of the parameters for every cluster: $\Theta = \\{\mu_1, \sigma_1, \omega_1, \mu_2, \sigma_2, \omega_2, ..., \mu_k, \sigma_k, \omega_k\\}$. (Note: The mixing weights $\omega$ are used implicitly in the E-step formula here).
 
-$\Theta_j$ (Capital Theta, with subscript j): This represents the parameters for a SINGLE cluster $j$. So, $\Theta_j = \{\mu_j, \sigma_j\}$.
+$\Theta_j$ (Capital Theta, with subscript j): This represents the parameters for a SINGLE cluster $j$. So, $\Theta_j = \\{\mu_j, \sigma_j\\}$.
 
 Left Side $P(\Theta_j | o_i, \Theta)$: This is what we want to calculate. In plain English, it means:
 
