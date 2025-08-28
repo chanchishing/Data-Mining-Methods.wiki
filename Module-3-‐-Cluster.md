@@ -413,7 +413,7 @@ Frequent Pattern-Based: Treat dimensions as "items" and find "frequent itemsets"
         *   **Graph Density:** This builds on the density-based clustering idea. It defines density based on the connectivity within a subgraph and grows clusters as long as the density remains high.
 
 
-## Constraint-Based Clustering**
+## Constraint-Based Clustering
 
 ### **1. The Core Idea**
 
