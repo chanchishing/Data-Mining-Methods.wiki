@@ -25,6 +25,46 @@
 
 - **Max-pattern**: A frequent itemset is maximal, if none of its (immediate) supersets is frequent (or, it also means, a frequent itemset/pattern that cannot be extended further (by adding item into it) and still considered frequent)
 
+*** 
+
+**Example**
+
+Min-support:3
+
+A:3 AB:3 ABC:2
+
+A&nbsp;&nbsp;&nbsp;&nbsp;Frequent-item
+  
+AB&nbsp;&nbsp;Frequent-item, Closed-item , Max-item
+
+***
+
+Min-support:2
+
+A:3 AB:3 ABC:2
+
+A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Frequent-item
+
+AB&nbsp;&nbsp;&nbsp;&nbsp;Frequent-item, Closed-item
+
+ABC&nbsp;&nbsp;Frequent-item, Closed-item, Max-item
+
+***
+
+Min-support:2
+
+A:3 AB:3 ABC:2 ABCD:2
+
+A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Frequent-item
+
+AB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Frequent-item, Closed-item
+
+ABC&nbsp;&nbsp;&nbsp;&nbsp;Frequent-item 
+
+ABCD&nbsp;&nbsp;Frequent-item, Closed-item, Max-item
+
+***
+
 ## Frequent Pattern Mining ##
 
 - **Brute force approach** (The no. of possible itemset combination for 100 items is enormous, it is impossible to mine all possible pattern one by one)
