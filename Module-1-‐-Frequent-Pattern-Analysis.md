@@ -80,12 +80,8 @@ ABCD&nbsp;&nbsp;Frequent-item, Closed-item, Max-item
   1. Level 1 (L1): Scan the database once to find all frequent unit-length itemset [1-itemsets] (e.g., {Milk}, {Bread}). Discard all infrequent items.
 
   2. Level 2 (L2): Generate candidate 2-itemsets only from the frequent items in L1. This is the first major pruning step. If {Diapers} was not in L1, you will never even consider creating a candidate like {Milk, Diapers}. Then, scan the database to find which of these candidates are actually frequent.
-  
-     Note: if there is n1 no. of frequent 1-itemsets, the number of 2-itemsets candidate is ${n1 \choose 2}$
-
-  3. Level 3 (L3): Generate candidate 3-itemsets only from the frequent 2-itemsets in L2. Scan the database again to find the frequent ones.
-
-     Note: if there is n2 no. of frequent 2-itemsets, the number of 3-itemsets candidate is ${n2 \choose 3}$   
+ 
+  3. Level 3 (L3): Generate candidate 3-itemsets by self-joining the frequent 2-itemsets in L2 (if they share the first 2 items) [assume item in itemset is sorted].  A 3-itemsets candidate is only kept if all of its 2-itemset subset combination are frequent, otherwise the candidate is pruned.  Scan the database again to find if the pruned candidates is frequent or not, frequent.
 
   4. ...and so on, until no more frequent itemsets can be found.
 
