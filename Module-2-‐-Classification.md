@@ -180,17 +180,19 @@ $Class = argmax_{Class} [ \prod\limits_{i=0}^n P(X_i|\text{Class}) * P(\text{Cla
 
 Lidstone Smoothing:
 
-$P(X_i = v | \text{Class}_k) = \dfrac{\text{count}(X_i=v, \text{Class}_k) + \alpha}{\text{count}(\text{Class}_k) + (\alpha \cdot N_i) }$ 
+$P(X_i = v | \text{Class}_k) = \dfrac{\text{count}(X_i=v, \text{Class}_k) + \alpha}{N_k + (\alpha \cdot N_i) }$ 
 
 Laplace (add-1) Smoothing ($\alpha=1$):
 
-$P(X_i = v | \text{Class}_k) = \dfrac{\text{count}(X_i=v, \text{Class}_k) + 1}{\text{count}(\text{Class}_k) + (1 \cdot N_i) }$ 
+$P(X_i = v | \text{Class}_k) = \dfrac{\text{count}(X_i=v, \text{Class}_k) + 1}{N_k + (1 \cdot N_i) }$ 
 
 
 Where
 - $X_i=v$: The $i$-th feature takes on a specific value $v$.
 
 - $\text{Class}_k$: The $k$-th class label.
+
+- $N_k$: The total number of observation.
 
 - $N_i$: The total number of possible distinct values that the feature $X_i$ can take.
 
