@@ -560,7 +560,7 @@ From this matrix, several key performance metrics are calculated:
 
 *   **Precision:** The proportion of predicted positives that were actually correct: $Precision=\dfrac{TP} {TP + FP}$.
 
-*   **F1-Score:** The Harmonic means of Recall and Precision, which penalize both low Recall and low Precision balancing both metrics: $\text{F1-Score}= 2 \cdot \dfrac{\text{Recall} \cdot \text{Precision}} {\text{Recall} + \text{Precision}}$.
+*   **F1-Score:** The Harmonic means of **Recall** and **Precision**, which penalize both low Recall and low Precision, a high F1-Score ensue both good Recall and Precision: $\text{F1-Score}= 2 \cdot \dfrac{\text{Recall} \cdot \text{Precision}} {\text{Recall} + \text{Precision}}$.
 
 
 ### **Context is Crucial: Beyond Simple Accuracy**
