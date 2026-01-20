@@ -562,6 +562,24 @@ From this matrix, several key performance metrics are calculated:
 
 *   **F1-Score:** The Harmonic means of **Recall** and **Precision**, which penalize both low Recall and low Precision, a high F1-Score ensue both good Recall and Precision: $\text{F1-Score}= 2 \cdot \dfrac{\text{Recall} \cdot \text{Precision}} {\text{Recall} + \text{Precision}}$.
 
+### **Multi-class Classification Evaluation**
+In Multi-class Classification, a 1-vs-all approach can be adopted to construct the Confusion Matrix and calculate the evaluation metrics.  In constructing the 1-vs-all Confusion Matrix, correct prediction of class is counted as **Positive** and all incorrectly prediction of class is counted as **Negative**.
+
+In calculating the **overall** metrics of the model we can use either Macro Averaging and Micro Averaging. 
+
+Using Precision as an example for a $K$-class classification:
+
+$$
+\text{Macro Precision}= \dfrac{1}{K} \sum_{i=1}^K \text{Precision}_i
+$$
+
+$$
+\text{Micro Precision}= \dfrac{\sum_{i=1}^K \text{TP}_i} {\sum_{i=1}^K (\text{TP}_i +\text{FP}_i)} 
+$$
+
+*   **Macro Averaging** : number of class is used as denominator to calculate the overall average, all classes are equally important.  It is good for evaluation metrics if we want good performance (e.g. Precision) for each individual classes especially there is rare-classes .
+
+*   **Micro Averaging** : each individual prediction is used to calculate the average, mis-classification on rare-class will have little impact on the average if the performance (e.g. Precision) on the dominant class is good.  It is good for evaluation metrics if miss-classification on rare class has low cost/impact.
 
 ### **Context is Crucial: Beyond Simple Accuracy**
 
