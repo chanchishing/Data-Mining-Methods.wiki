@@ -552,7 +552,7 @@ Once a model is trained, its performance on the test set is typically measured u
 
 From this matrix, several key performance metrics are calculated:
 
-*   **Sensitivity (Recall):** The proportion of actual positives that were correctly identified: $Sensivity=\dfrac{TP} {Actual\ Positive}$.
+*   **Recall (Sensitivity, True Positive Rate):** The proportion of actual positives that were correctly identified: $Sensivity=\dfrac{TP} {Actual\ Positive}=\dfrac{TP} {TP+FN}$.
 
 *   **Specificity:** The proportion of actual negatives that were correctly identified: $Specificity=\dfrac{TN} {Actual\ Negative}$.
 
