@@ -577,9 +577,9 @@ $$
 \text{Micro Precision}= \dfrac{\sum_{i=1}^K \text{TP}_i} {\sum_{i=1}^K (\text{TP}_i +\text{FP}_i)} 
 $$
 
-*   **Macro Averaging** : number of class is used as denominator to calculate the overall average, all classes are equally important.  It is good for evaluation metrics if we want good performance (e.g. Precision) for each individual classes especially there is rare-classes .
+*   **Macro Averaging** : number of class is used as denominator to calculate the overall average, all classes are equally important.  It is good for evaluation metrics if we want good performance on the metrics that is averaged across all classes (including rare-classes).
 
-*   **Micro Averaging** : each individual prediction is used to calculate the average, mis-classification on rare-class will have little impact on the average if the performance (e.g. Precision) on the dominant class is good.  It is good for evaluation metrics if miss-classification on rare class has low cost/impact.
+*   **Micro Averaging** : each individual prediction is used to calculate the average, mis-classification on rare-class will have little impact on the average if the performance on the dominant class is good.  It is a good metrics if we are interested in the overall performance of the averaged metrics and do no mind the performance of rare-classes is not good.
 
 ### **Context is Crucial: Beyond Simple Accuracy**
 
