@@ -554,7 +554,7 @@ From this matrix, several key performance metrics are calculated:
 
 *   **Recall (Sensitivity, True Positive Rate):** The proportion of actual positives that were correctly identified: $Recall=\dfrac{TP} {Actual\ Positive}=\dfrac{TP} {TP+FN}$.
 
-*   **Specificity:** The proportion of actual negatives that were correctly identified: $Specificity=\dfrac{TN} {Actual\ Negative}$.
+*   **Specificity:** The proportion of actual negatives that were correctly identified: $Specificity=\dfrac{TN} {Actual\ Negative}=\dfrac{TN} {TN+FP} $.
 
 *   **Accuracy:** The overall proportion of correct predictions: $Accuracy=\dfrac{(TP + TN)} {All\ Cases}$.
 
@@ -597,10 +597,10 @@ There is no single metric is universally best. The choice of which metric to pri
 
 - **Axes:**
   - **X-axis:** False Positive Rate (FPR)  
-    - $False\ Positive\ Rate=\dfrac{FP}{Actual Negative}$
+    - $False\ Positive\ Rate=\dfrac{FP}{Actual Negative}=\dfrac{FP}{TN+FP}=1-\text{Specificity}$
 
   - **Y-axis:** True Positive Rate (TPR)  
-    - $True\ Positive\ Rate=\dfrac{TP}{Actual Postitive}$
+    - $True\ Positive\ Rate=\dfrac{TP}{Actual Postitive}=\{Precision}$
 
 - **Interpretation:**
   - A good model should have a **low false positive rate** (move towards the left on the X-axis) and a **high true positive rate** (move upwards on the Y-axis).
