@@ -125,15 +125,15 @@ b.  **Divisive (Top-Down / Splitting):**
 #### **5. Important Considerations & Limitations**
 
 -   **Defining Cluster Distance is Critical:** The decision to merge or split depends entirely on how the distance between two clusters is defined. Common methods include:    
-  -   **Single Linkage**: The **minimal distance** between any two objects in the two clusters $A$ and $B$.
+  -   **Single Linkage**: The **minimal distance** between any two objects in the two clusters $A$ and $B$.  This method good for detects elongated, non-convex cluster shapes (Chaining).  However for the same reason, it is sensitive to noise can bridge (chain) outlier to cluster. 
 
 $$d_{single}(A,B)= \underset{i \in A,j \in B} {min} d(x_i,x_j)$$
   
-  -   **Complete Linkage**: The **maximum distance** between any two objects in the two clusters  $A$ and $B$.
+  -   **Complete Linkage**: The **maximum distance** between any two objects in the two clusters $A$ and $B$.  Produce compact (spherical) cluster and avoid chaining.  It tend to split elongated cluster, therefore conservative above merging.
 
 $$d_{complete}(A,B)= \underset{i \in A,j \in B} {max} d(x_i,x_j)$$
 
-  -   **Average Linage**: The **average distance** between all pairs of objects.
+  -   **Average Linage**: The **average distance** between all pairs of objects.  It is a balanced approach of Single and Complete Linkage
 
 $$d_{average}(A,B)= \dfrac{1}{|A|\cdot |B|} \sum_{i \in A} \sum_{j \in B} d(x_i,x_j)$$
 
