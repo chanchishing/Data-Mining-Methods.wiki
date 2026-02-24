@@ -125,15 +125,17 @@ b.  **Divisive (Top-Down / Splitting):**
 #### **5. Important Considerations & Limitations**
 
 -   **Defining Cluster Distance is Critical:** The decision to merge or split depends entirely on how the distance between two clusters is defined. Common methods include:    
-  -   **single-link**: The **minimal distance** between any two objects in the two clusters $A$ and $B$.
+  -   **Single Linkage**: The **minimal distance** between any two objects in the two clusters $A$ and $B$.
 
 $$d_{single}(A,B)= \underset{i \in A,j \in B} {min} d(x_i,x_j)$$
   
-  -   **complete-link**: The **maximum distance** between any two objects in the two clusters  $A$ and $B$.
+  -   **Complete Linkage**: The **maximum distance** between any two objects in the two clusters  $A$ and $B$.
 
-$$d_{single}(A,B)= \underset{i \in A,j \in B} {max} d(x_i,x_j)$$
+$$d_{complete}(A,B)= \underset{i \in A,j \in B} {max} d(x_i,x_j)$$
 
-  -   The **average distance** between all pairs of objects.
+  -   **Average Linage**: The **average distance** between all pairs of objects.
+
+$$d_{average}(A,B)= \dfrac{1}{|A|\cdot |B|} \sum_{i \in A} \sum_{j \in B} d(x_i,x_j)$$
 
   -   The choice of distance measure significantly impacts the final clustering structure.
 
