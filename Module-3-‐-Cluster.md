@@ -124,12 +124,18 @@ b.  **Divisive (Top-Down / Splitting):**
 
 #### **5. Important Considerations & Limitations**
 
--   **Defining Cluster Distance is Critical:** The decision to merge or split depends entirely on how the distance between two clusters is defined. Common methods include:
-    -   The distance between cluster **centroids**.
-    -   The **minimal distance** between any two objects in the two clusters (single-link).
-    -   The **maximum distance** between any two objects in the two clusters (complete-link).
-    -   The **average distance** between all pairs of objects.
-    -   The choice of distance measure significantly impacts the final clustering structure.
+-   **Defining Cluster Distance is Critical:** The decision to merge or split depends entirely on how the distance between two clusters is defined. Common methods include:    
+  -   **single-link**: The **minimal distance** between any two objects in the two clusters $A$ and $B$.
+
+$$d_{single}(A,B)= \underset{i \in A,j \in B} {min} d(x_i,x_j)$$
+  
+  -   **complete-link**: The **maximum distance** between any two objects in the two clusters  $A$ and $B$.
+
+$$d_{single}(A,B)= \underset{i \in A,j \in B} {max} d(x_i,x_j)$$
+
+  -   The **average distance** between all pairs of objects.
+
+  -   The choice of distance measure significantly impacts the final clustering structure.
 
 -   **Irreversibility of Decisions:**
     -   Once a merge or split is made at one level of the hierarchy, it **cannot be undone** in a later step.
